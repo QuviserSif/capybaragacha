@@ -765,7 +765,7 @@ const KIT={
  magic:{b:'Fire a magic bolt at one foe. +30 energy.',s:'A magic blast on every foe for 1.1× damage.',u:'Meteors rain on every foe for 2.3× damage. May stun.',g:'Take half damage until your next turn. +25 energy.'},
  heal:{b:'Toss a small magic bolt at one foe. +30 energy.',s:'Heal the whole team by 25%.',u:'Heal everyone by 50%, revive knocked-out capys at 40% and clear stuns.',g:'Take half damage until your next turn. +25 energy.'}};
 const CAPYS=[
- {id:'classic',n:'Classic Capy',r:'C',e:'sun',cl:'phys',w:'branch',b:'#d9a066',d:'Just a capybara with a stick. Perfectly calm about it.',sk:'Big Bonk',ul:'Chill Smash'},
+ {id:'classic',n:'Classic Capy',r:'C',e:'sun',cl:'phys',w:'log',b:'#d9a066',d:'Just a capybara with a stick. Perfectly calm about it.',sk:'Big Bonk',ul:'Chill Smash'},
  {id:'sleepy',n:'Sleepy Capy',r:'C',e:'water',cl:'tank',w:'pillow',b:'#e0ae78',eyes:'arc',a:['zzz'],d:'Has been napping since Tuesday. Very hard to knock over.',sk:'Pillow Fort',ul:'Deep Sleep Wall'},
  {id:'muddy',n:'Muddy Capy',r:'C',e:'leaf',cl:'tank',w:'mudshield',b:'#b98353',a:['mud'],d:'Found the one mud puddle in the spring and made a shield from it.',sk:'Mud Wall',ul:'Mudslide Fortress'},
  {id:'yuzu',n:'Yuzu Capy',r:'C',e:'sun',cl:'magic',w:'orbstaff',b:'#d9a066',a:['yuzu'],d:'Balances a yuzu on its head and another on its staff.',sk:'Citrus Burst',ul:'Yuzu Meteor'},
@@ -791,12 +791,12 @@ const CAPYS=[
  {id:'samurai',n:'Samurai Capy',r:'E',e:'sun',cl:'phys',w:'katana',b:'#b98353',eyes:'brow',a:['topknot'],d:'Bows before every fight. Then bows again after.',sk:'Iaido Cut',ul:'Sakura Slash'},
  {id:'king',n:'King Capy',r:'L',e:'sun',cl:'tank',w:'scepter',b:'#d9a066',eyes:'arc',a:['cape','crown'],d:'Rules the spring by sitting in the warmest spot.',sk:'Royal Guard',ul:'Royal Decree'},
  {id:'astro',n:'Astro Capy',r:'L',e:'water',cl:'magic',w:'raygun',ranged:1,b:'#e0ae78',eyes:'dot',a:['astro'],d:'First capybara on the moon. Brought a ray gun back.',sk:'Moon Beam',ul:'Meteor Shower'},
- {id:'dragon',n:'Dragon Capy',r:'L',e:'sun',cl:'magic',w:'flamestaff',b:'#86cf7c',eyes:'brow',a:['wings','dragon','spikes'],d:'Breathes warm air. Perfect for drying off after a bath.',sk:'Dragon Breath',ul:'Inferno'},
+ {id:'dragon',n:'Dragon Capy',r:'L',e:'sun',cl:'magic',w:'flamestaff',b:'#a8744a',eyes:'brow',a:['wings','dragon','spikes'],d:'Breathes warm air. Perfect for drying off after a bath.',sk:'Dragon Breath',ul:'Inferno'},
  {id:'sakura',n:'Sakura Capy',r:'L',e:'leaf',cl:'heal',w:'sakurabranch',b:'#f5b6c6',eyes:'arc',a:['sakura'],d:'Wherever it naps, flowers bloom.',sk:'Spring Bloom',ul:'Hanami'},
  {id:'frost',n:'Frost Capy',r:'L',e:'water',cl:'magic',w:'icestaff',b:'#cfe6f5',eyes:'dot',a:['frostcrown'],d:'Keeps the hot spring from getting too hot.',sk:'Ice Shard',ul:'Blizzard'},
- {id:'melon',n:'Watermelon Capy',r:'M',e:'leaf',cl:'phys',w:'melonclub',skin:'melon',eyes:'x',a:['leaf'],d:'Sweet, juicy and impossibly rare. Carries a whole watermelon into battle.',sk:'Seed Barrage',ul:'Watermelon Crush'},
+ {id:'melon',n:'Watermelon Capy',r:'M',e:'leaf',cl:'phys',w:'melonclub',b:'#c9905a',eyes:'brow',a:['leafcrown'],d:'Sweet, juicy and impossibly rare. Carries a whole watermelon into battle.',sk:'Seed Barrage',ul:'Watermelon Crush'},
  {id:'cosmic',n:'Cosmic Capy',r:'M',e:'water',cl:'magic',w:'starwand',skin:'cosmic',eyes:'arc',a:['halo'],d:'Made of stardust and quiet confidence.',sk:'Starfall',ul:'Supernova'},
- {id:'sunny',n:'Sunbeam Capy',r:'M',e:'sun',cl:'heal',w:'sunstaff',b:'#ffcf5a',eyes:'x',a:['rays','sunhat'],d:'Glows brighter than the midday sun.',sk:'Warm Light',ul:'Solar Rebirth'}
+ {id:'sunny',n:'Sunbeam Capy',r:'M',e:'sun',cl:'heal',w:'sunstaff',b:'#c9905a',eyes:'x',a:['rays','sunhat'],d:'Glows brighter than the midday sun.',sk:'Warm Light',ul:'Solar Rebirth'}
 ];
 const FOES={
  pebble:{n:'Pebble Crab',hp:70,atk:10,e:'leaf',v:'pebble',fam:'clay'},pot:{n:'Pot Crab',hp:115,atk:14,e:'sun',v:'pot',fam:'clay'},
@@ -1009,7 +1009,7 @@ const A3={
  duck:m=>{P(m,G.SPH,'#ffd23f',[.8,2.42,0],[.34,.2,.25]);P(m,G.SPH,'#ffd23f',[1.04,2.66,0],.17);P(m,G.CONE,'#ff8c42',[1.27,2.64,0],[.06,.2,.06],[0,0,-Math.PI/2],{w:.03});[.11,-.11].forEach(z=>P(m,G.SPH,INK,[1.16,2.72,z],.03,0,nol))},
  flowers:m=>{[[.7,2.28,-.36,'#ffafcc'],[.92,2.36,0,'#ffffff'],[.7,2.28,.36,'#cdb4ff']].forEach(([x,y,z,c])=>{const f=new THREE.Group();f.position.set(x,y,z);m.add(f);for(let i=0;i<5;i++){const a=i/5*Math.PI*2;P(f,G.SPH,c,[Math.cos(a)*.11,0,Math.sin(a)*.11],[.08,.04,.08],0,{w:.03})}P(f,G.SPH,'#ffd166',[0,.03,0],.06,0,{w:.03})})},
  ninja:m=>{P(m,G.TOR,'#2e4a7d',[.9,2.0,0],[.74,.68,.5],[Math.PI/2,0,0],{w:.03});[.35,-.35].forEach(a=>P(m,G.BOX,'#2e4a7d',[.05,1.92,a*.5],[.5,.09,.03],[0,a,a*.6],{w:.03}))},
- wizard:m=>{P(m,G.CONE,'#6a4fd1',[.8,2.9,0],[.42,1.05,.42],[0,0,.25]);P(m,G.DISC,'#5a3fc0',[.88,2.33,0],[.72,.06,.72]);P(m,G.SPH,'#ffd166',[.82,2.95,.3],.07,0,glow('#ffd166'))},
+ wizard:m=>{P(m,G.CONE,'#2e4a9a',[.8,2.9,0],[.42,1.05,.42],[0,0,.25]);P(m,G.DISC,'#24397a',[.88,2.33,0],[.72,.06,.72]);P(m,G.SPH,'#ffd166',[.82,2.95,.3],.07,0,glow('#ffd166'))},
  knight:m=>{P(m,G.SPH,'#d7dde4',[.9,2.22,0],[.84,.42,.76]);P(m,G.SPH,'#ff5a5f',[.75,2.7,0],[.12,.3,.08],[0,0,.3])},
  cape:m=>{P(m,G.SPH,'#e63946',[-.98,1.3,0],[.26,.92,.98]);P(m,G.SPH,'#ffffff',[-.98,.45,0],[.3,.1,.9],0,{w:.03})},
  cape2:m=>{P(m,G.SPH,'#4f7cc9',[-.98,1.3,0],[.26,.92,.98])},
@@ -1024,7 +1024,7 @@ const A3={
  berry:m=>{P(m,G.CONE,'#ff4d6d',[.9,2.74,0],[.42,.78,.42]);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;P(m,G.SPH,'#5cbf5f',[.9+Math.cos(a)*.36,2.36,Math.sin(a)*.36],[.15,.05,.1],[0,-a,0],{w:.03})}for(let i=0;i<5;i++){const a=i*1.25;P(m,G.SPH,'#ffe066',[.9+Math.cos(a)*.29,2.62,Math.sin(a)*.29],.035,0,nol)}},
  chef:m=>{P(m,G.CYL,'#ffffff',[.9,2.44,0],[.32,.3,.32]);[[.7,2.72,0],[1.1,2.72,0],[.9,2.84,0],[.9,2.72,.22],[.9,2.72,-.22]].forEach(p=>P(m,G.SPH,'#ffffff',p,.22))},
  viking:m=>{P(m,G.SPH,'#b8c0c8',[.9,2.22,0],[.84,.42,.76]);P(m,G.TOR,'#c98a45',[.9,2.0,0],[.74,.68,.4],[Math.PI/2,0,0],{w:.03});[.62,-.62].forEach(z=>P(m,G.CONE,'#fff4dc',[.9,2.48,z],[.11,.52,.11],[Math.sign(z)*.9,0,0]))},
- pirate:m=>{P(m,G.SPH,'#e63946',[.9,2.2,0],[.84,.42,.76]);[[.7,2.45,.3],[1.05,2.4,-.25],[1.2,2.3,.25]].forEach(p=>P(m,G.SPH,'#ffffff',p,.05,0,nol));P(m,G.SPH,'#e63946',[.12,2.0,0],.15);P(m,G.SPH,INK,[1.3,1.86,.56],[.15,.13,.04],0,nol)},
+ pirate:m=>{P(m,G.SPH,'#2b2b33',[.9,2.2,0],[.84,.42,.76]);P(m,G.TOR,'#d9a441',[.9,2.1,0],[.78,.72,.4],[Math.PI/2,0,0],{w:.02});[[.7,2.45,.3],[1.05,2.4,-.25],[1.2,2.3,.25]].forEach(p=>P(m,G.SPH,'#ffffff',p,.05,0,nol));P(m,G.SPH,'#e63946',[.12,2.0,0],.15);P(m,G.SPH,INK,[1.3,1.86,.56],[.15,.13,.04],0,nol)},
  wings:m=>{[.55,-.55].forEach(z=>P(m,G.SPH,'#5fae58',[-.55,2.1,z],[.5,.12,.32],[Math.sign(z)*.6,0,.5]))},
  dragon:m=>{[.25,-.25].forEach(z=>P(m,G.CONE,'#fff4dc',[.72,2.42,z],[.08,.32,.08],[Math.sign(z)*.3,0,.3]));[-.8,-.4,0,.4].forEach(x=>P(m,G.CONE,'#ffb627',[x,1.05+Math.sqrt(1-(x/1.3)**2)+.1,0],[.12,.26,.08],[0,0,.3]))},
  sakura:m=>{const f=new THREE.Group();f.position.set(.9,2.38,0);m.add(f);for(let i=0;i<5;i++){const a=i/5*Math.PI*2;P(f,G.SPH,'#ffd1dc',[Math.cos(a)*.17,0,Math.sin(a)*.17],[.13,.05,.13],0,{w:.03})}P(f,G.SPH,'#ffd166',[0,.04,0],.08,0,{w:.03});[[-1.5,2.3,.6],[2.1,2.6,-.3],[-1.2,.9,1.1],[2.2,1,.8]].forEach(p=>P(m,G.SPH,'#ffafcc',p,[.11,.03,.08],[.4,.3,.6],{w:.02}))},
@@ -1036,6 +1036,7 @@ Object.assign(A3,{
  hood:m=>{P(m,G.SPH,'#4f8f3a',[.6,1.72,0],[.86,.8,.78]);P(m,G.CONE,'#4f8f3a',[-.15,2.05,0],[.2,.55,.2],[0,0,1.2])},
  nursecap:m=>{P(m,G.BOX,'#ffffff',[.9,2.4,0],[.56,.3,.5]);[[.22,.07],[.07,.22]].forEach(([a,b])=>P(m,G.BOX,'#ff5a5f',[.9,2.42,.26],[a,b,.02],0,nol))},
  topknot:m=>{P(m,G.SPH,INK,[.5,2.4,0],[.2,.24,.2]);P(m,G.TOR,'#e63946',[.9,2.0,0],[.74,.68,.5],[Math.PI/2,0,0],{w:.03})},
+ leafcrown:m=>{for(let i=0;i<7;i++){const a=i/7*Math.PI*2;P(m,G.SPH,i%2?'#3f9a52':'#6cc36b',[.9+Math.cos(a)*.34,2.42,Math.sin(a)*.34],[.2,.08,.12],[Math.cos(a)*.5,-a,Math.sin(a)*.5+.4],{w:.025})}P(m,G.SPH,'#d9a441',[1.22,2.42,0],.07,0,{w:.02})},
  frostcrown:m=>{for(let i=0;i<6;i++){const a=i/6*Math.PI*2;P(m,G.CONE,'#bfefff',[.9+Math.cos(a)*.3,2.48,Math.sin(a)*.3],[.08,i%2?.28:.42,.08],0,Object.assign({w:.03},glow('#9fe3ff')))}}
 });
 const MET='#d7dde4',WOOD='#9a6a3e',GOLD='#ffc83d';
@@ -1061,6 +1062,7 @@ const IT={
  knife:g=>{P(g,G.CYL,'#ff8fab',[0,0,0],[.06,.36,.06],0,{w:.03});P(g,G.BOX,MET,[0,.44,0],[.15,.5,.03],0,{w:.03});P(g,G.SPH,MET,[0,.69,0],[.075,.08,.015],0,{w:.03});P(g,G.SPH,'#ffe1a3',[.02,.5,.025],[.06,.12,.01],0,nol)},
  kunai:g=>{P(g,G.TOR,'#3d4552',[0,-.24,0],.08,0,{w:.02});P(g,G.CYL,'#7a5a3a',[0,0,0],[.045,.34,.045],0,{w:.03});P(g,G.CONE,'#56606e',[0,.45,0],[.11,.55,.03],0,{w:.03})},
  spear:g=>{P(g,G.CYL,'#5c8a3a',[0,.45,0],[.045,2.1,.045],0,{w:.03});P(g,G.CONE,'#7bd06a',[0,1.62,0],[.12,.34,.12],0,{w:.03});P(g,G.SPH,'#ffafcc',[0,1.42,0],[.1,.05,.1],0,{w:.02})},
+ log:g=>{P(g,G.CYL,'#8a5e38',[0,.55,0],[.17,1.5,.17],[0,0,.05]);P(g,G.DISC,'#d9b88a',[.04,1.3,0],[.17,.02,.17],[0,0,.05],{w:.02});P(g,G.CYL,'#8a5e38',[-.15,.9,0],[.05,.3,.05],[0,0,.9],{w:.02})},
  branch:g=>{P(g,G.CYL,WOOD,[0,.42,0],[.07,1.2,.07],[0,0,.05]);P(g,G.SPH,'#6cc36b',[.14,.85,0],[.2,.07,.1],[0,0,.6],{w:.03});P(g,G.CYL,WOOD,[-.1,.7,0],[.035,.3,.035],[0,0,.8],{w:.03})},
  pillow:g=>{P(g,G.SPH,'#ffffff',[0,.32,0],[.42,.3,.24]);P(g,G.SPH,'#9fd2ff',[0,.32,.22],[.1,.1,.04],0,nol)},
  shield:(g,c,sd)=>{P(g,G.DISC,'#d7dde4',[0,.12,sd*.06],[.5,.07,.5],[Math.PI/2,0,0]);P(g,G.SPH,GOLD,[0,.12,sd*.11],[.16,.16,.05])},
@@ -1088,14 +1090,32 @@ const IT={
  raygun:g=>{P(g,G.BOX,'#e6f7fc',[0,.2,0],[.2,.5,.22]);P(g,G.CYL,'#9fd2ff',[0,.55,0],[.08,.32,.08]);P(g,G.SPH,'#7ee0ff',[0,.74,0],.08,0,glow('#7ee0ff'));P(g,G.BOX,'#ff5a5f',[-.14,.1,0],[.1,.22,.06],0,{w:.03})},
  melonclub:g=>{P(g,G.SPH,'#3f9a52',[0,.44,0],[.5,.44,.44],0,{w:.06});for(let i=0;i<6;i++)P(g,G.SPH,'#24683a',[0,.44,0],[.505,.445,.06],[i/6*Math.PI,0,0],nol);P(g,G.CYL,'#6b4a2e',[.52,.44,0],[.04,.12,.04],[0,0,Math.PI/2],{w:.02})}
 };
-const WT={sword:-1.15,bigsword:-1.1,katana:-1.2,cutlass:-1.15,knife:-1.2,kunai:-1.3,spear:-1.45,branch:-1,carrot:-1,dango:-.8,pillow:-1.35,melonclub:-1.35,raygun:-1.85,bow:-.25,shield:0,mudshield:0,shellshield:0,rattle:-.7,brush:-.8,ladle:-.9,bubblewand:-.6,duckwand:-.6,starwand:-.6,scepter:-.5};
+const WT={log:-1.05,sword:-1.15,bigsword:-1.1,katana:-1.2,cutlass:-1.15,knife:-1.2,kunai:-1.3,spear:-1.45,branch:-1,carrot:-1,dango:-.8,pillow:-1.35,melonclub:-1.35,raygun:-1.85,bow:-.25,shield:0,mudshield:0,shellshield:0,rattle:-.7,brush:-.8,ladle:-.9,bubblewand:-.6,duckwand:-.6,starwand:-.6,scepter:-.5};
+const OUT={classic:{scarf:'#4f8f3a'},sleepy:{top:'#2f4a8a',pants:'#2f4a8a',dots:'#ffd166'},yuzu:{top:'#e8b04a',scarf:'#e8902a',cape:'#f0a640',pants:'#7a5232'},snack:{top:'#7a5a3a',cape:'#5c8a3a',pants:'#6b4a2e',boots:'#5a3a26'},mochi:{robe:'#f4f1ea',belt:'#3f9b94',sleeve:'#f4f1ea'},toast:{top:'#6b4a2e',apron:'#5a3a26',pants:'#3a2a20'},bubble:{top:'#e8f4fb',cape:'#7fc4e8',pants:'#5a7fa5',boots:'#e8f4fb'},
+ baby:{cape:'#ffd166'},ducky:{top:'#f4f1ea',cape:'#4f7cc9',pants:'#4a5f8a'},blossom:{robe:'#f4f1ea',belt:'#6cc36b',scarf:'#ffafcc',sleeve:'#f4f1ea'},frog:{top:'#8fc46a',cape:'#5c8a3a',pants:'#6b4a2e'},berry:{top:'#d9453a',robe:'#c8453a',belt:'#2f7a46',dots:'#fbf5e7'},archer:{top:'#3f6b35',pants:'#5a4030',boots:'#5a3a26',belt:'#6b4a2e'},nurse:{top:'#ffffff',pants:'#ffffff',belt:'#ff5a5f',boots:'#ffffff'},
+ ninja:{top:'#2b2b33',pants:'#2b2b33',sleeve:'#2b2b33',scarf:'#3a3a44',belt:'#3a3a44'},wizard:{robe:'#2e4a9a',belt:'#d9a441',sleeve:'#2e4a9a',dots:'#ffd166'},knight:{top:'#c9d2db',sleeve:'#c9d2db',pants:'#8a96a3',boots:'#c9d2db',belt:'#8a5a36'},chef:{top:'#ffffff',apron:'#ffffff',scarf:'#d9a441',pants:'#3a3a44'},viking:{cape:'#8a6a4a',top:'#6b4a2e',belt:'#3a2a20',pants:'#5a4a3a',boots:'#3a2a20'},
+ pirate:{top:'#b5302a',sleeve:'#b5302a',pants:'#2b2b33',belt:'#3a2a20',boots:'#2b2b33'},samurai:{top:'#2e3f6e',sleeve:'#2e3f6e',pants:'#2e3f6e',belt:'#c8453a',cape:'#b5302a'},king:{top:'#b5302a',belt:'#d9a441',pants:'#7a2420',boots:'#3a2a20'},astro:{top:'#f4f4f4',sleeve:'#f4f4f4',pants:'#f4f4f4',belt:'#2e4a9a',boots:'#2e4a9a'},dragon:{pants:'#3f7a3a',belt:'#d9a441'},
+ sakura:{robe:'#f7c6d4',sleeve:'#f7c6d4',belt:'#c8453a'},frost:{robe:'#dbeef8',sleeve:'#dbeef8',belt:'#9fd2ff'},melon:{top:'#3f9a52',belt:'#e2525f',pants:'#3f9a52',boots:'#24683a',cape:'#4f8f3a',stripes:'#24683a'},cosmic:{robe:'#2a2a6a',belt:'#d9a441',dots:'#ffd166'},sunny:{top:'#f0c050',cape:'#f6e08a',pants:'#a8743a'}};
+function dress(m,c,legs,arms){const o=OUT[c.id];if(!o)return;
+ const recolor=(g,cl)=>{const ms=g.children[0];if(ms&&ms.material)ms.material.color.set(cl)};
+ legs.forEach(L=>{if(o.pants)recolor(L.children[0],o.pants);if(o.boots)recolor(L.children[1],o.boots)});
+ if(o.sleeve)arms.forEach(A=>recolor(A.children[0],o.sleeve));
+ if(o.top)P(m,G.SPH,o.top,[0,1.36,0],[.8,.88,.745]);
+ if(o.robe)P(m,G.SPH,o.robe,[0,1.08,0],[.86,1.06,.8]);
+ if(o.stripes)for(let i=0;i<5;i++)P(m,G.SPH,o.stripes,[0,1.36,0],[.805,.885,.06],[i/5*Math.PI,0,0],nol);
+ if(o.dots)[[.55,1.1],[.6,1.6],[.3,.8],[.2,1.9],[.65,1.35]].forEach(([x,y])=>[1,-1].forEach(sd=>P(m,G.SPH,o.dots,[x,y,sd*.55*Math.sqrt(Math.max(0,1-(x/.86)**2-((y-1.2)/1.06)**2))+sd*.02],[.06,.06,.03],0,nol)));
+ if(o.belt)P(m,G.CYL,o.belt,[0,1.0,0],[.8,.13,.75],0,{w:.03});
+ if(o.apron)P(m,G.BOX,o.apron,[.66,1.2,0],[.12,.95,.75],[0,0,-.12],{w:.03});
+ if(o.scarf){P(m,G.TOR,o.scarf,[.05,1.98,0],[.56,.52,.55],[Math.PI/2,0,0],{w:.03});P(m,G.BOX,o.scarf,[.45,1.72,.32],[.12,.45,.2],[0,0,.2],{w:.03})}
+ if(o.cape)P(m,G.SPH,o.cape,[-.6,1.35,0],[.24,1,.82]);
+}
 function buildCapy(c){
  const root=new THREE.Group(),m=new THREE.Group();root.add(m);
  const sk=c.skin,bc=sk==='melon'?'#ff8a9e':sk==='cosmic'?'#5446c9':c.b,dk=sk==='melon'?'#3f9a52':sk==='cosmic'?'#2a2080':shade(c.b,.74),sn=sk==='melon'?'#ff6f88':sk==='cosmic'?'#3b2f9e':shade(c.b,.85);
  const bo=sk==='melon'?{hulls:[[G.white,.06],[G.green,.16],[G.ink,.21]]}:sk==='cosmic'?{m:{emissive:col('#2a1f7a'),emissiveIntensity:.4}}:{};
  const legs=[.3,-.3].map(z=>{const L=new THREE.Group();L.position.set(0,.62,z);m.add(L);P(L,G.CYL,dk,[0,-.3,0],[.2,.6,.2]);P(L,G.SPH,dk,[.1,-.58,0],[.28,.12,.21]);return L});
  P(m,G.SPH,bc,[0,1.38,0],[.78,.95,.72],0,bo);
- if(!sk)P(m,G.SPH,shade(c.b,1.2),[.38,1.22,0],[.45,.6,.55],0,nol);
+ if(!sk&&!(OUT[c.id]&&(OUT[c.id].top||OUT[c.id].robe)))P(m,G.SPH,shade(c.b,1.2),[.38,1.22,0],[.45,.6,.55],0,nol);
  const hd=new THREE.Group();hd.position.set(.05,2.1,0);m.add(hd);
  const H=(geo,cl,p,s,r,o)=>P(hd,geo,cl,[p[0]-.05,p[1]-2.1,p[2]],s,r,o);
  H(G.SPH,bc,[.1,2.45,0],[.68,.6,.6],0,bo);
@@ -1117,6 +1137,7 @@ function buildCapy(c){
   const it=new THREE.Group();it.position.set(.06,-.7,0);A.add(it);const w=i?c.l:c.w;if(w&&IT[w]){it.rotation.z=WT[w]!=null?WT[w]:-.25;IT[w](it,c,Math.sign(z))}return A});
  if(sk==='melon')[[.3,1.0],[.5,1.5],[.1,1.8],[-.3,1.25],[.15,1.35],[-.45,.85],[.45,1.0]].forEach(([x,y])=>[1,-1].forEach(sd=>P(m,G.SPH,INK,[x,y,tz(x,y,sd)*1.01],[.04,.07,.03],[0,0,.3],nol)));
  if(sk==='cosmic')[[.3,1.0],[.5,1.5],[.1,1.8],[-.3,1.25],[.15,1.35],[-.45,.85],[.45,1.0]].forEach(([x,y],i)=>[1,-1].forEach(sd=>P(m,G.SPH,i%3?'#ffffff':'#ffd166',[x,y,tz(x,y,sd)*1.01],.045,0,{ol:false,m:{emissive:col('#ffffff'),emissiveIntensity:.8}})));
+ dress(m,c,legs,arms);
  (c.a||[]).forEach(a=>{if(B3[a])B3[a](m,c);else if(A3[a])A3[a](ha,c)});
  if(c.baby)m.scale.setScalar(.72);
  root.userData={m,hd,arms,legs,biped:1,lean:0,s0:m.scale.x};

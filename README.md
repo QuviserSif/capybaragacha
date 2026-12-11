@@ -54,4 +54,4 @@ Routes: Reedbank Route (stages 1 to 10), Sluice Gate (11 to 20) and Lantern Weir
 ## Elements
 Water beats Sun, Sun beats Leaf, Leaf beats Water. Hitting a weakness does 1.5× damage.
 
-The 3D world and models are built in code from simple shapes. The 32 character splash arts in `splash/` were made with Higgsfield (Seedream).
+The 3D world and models are built in code from simple shapes, and each 3D courier wears an outfit matched to its splash art (tunics, robes, capes, scarves, armor). The 32 character splash arts in `splash/` were made with Higgsfield (Seedream).
