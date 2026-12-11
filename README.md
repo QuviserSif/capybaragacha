@@ -6,7 +6,8 @@ Open `index.html` in any web browser (double-click it). No install needed.
 
 - **Summon ×1** costs 100 yuzu, **Summon ×10** costs 1,000 yuzu. Tap **+1,000** at the top for more yuzu.
 - Drop a yuzu into the hot spring and flip the cards to see which capybaras you got.
-- The **Collection** tab shows every capybara you've found. Extra copies level them up.
+- The **Collection** tab shows every capybara you've found, with its stats and skill. Extra copies level them up.
+- The **Battle** tab is Pelican Beach: pick a team of up to 3 capys and fight waves of pelicans in turn-based battles. Each capy can attack or use its skill (skills recharge over 3 rounds). Every 5th stage is a boss, the Admiral Pelican. Wins earn yuzu.
 
 ## Rarities and rates
 | Rarity | Rate | Capybaras |

@@ -4,88 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Capy Springs gacha</title>
-<meta name="claude:search" content="A cozy capybara gacha game set in a night-time hot spring. Spend yuzu fruit on single or 10-pulls to summon capybaras across five rarities, from Common to Mythic, with a card-flip reveal. A collection screen tracks every capybara you own, its copies and its power. Similar to mobile gacha and collectible card summon games.">
+<meta name="claude:search" content="A cozy capybara gacha RPG in a sunny hot spring, drawn in a chunky cartoon style with thick outlines and blushing cheeks. Spend yuzu on single or 10-pulls to summon capybaras across five rarities from Common to Mythic, collect them, then build a team of three for turn-based battles against waves of pelicans. Similar to mobile gacha and collectible creature battlers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: playful, cozy, a little magical; a mobile gacha game with a soft heart.
-   IDEA: a night-time onsen where capybaras are summoned by dropping a yuzu into the spring.
-   PICTURE: the featured Watermelon Capy soaking in a steaming pool under the moon.
-   COLOUR and TYPE: deep spring teal ground, warm yuzu orange accent, rarity colours on cards; Fredoka + Nunito.
-   LAYOUT: top bar with yuzu and tabs, banner scene, summon controls beside rates; collection is a card grid. */
-:root{color-scheme:dark;--bg:#0b3640;--bg2:#0f4a56;--panel:#135866;--line:#2a7380;--ink:#fbf4e8;--mute:#a9cdd2;--yuzu:#ffb703;--lantern:#ff7b54;--C:#b7c7cf;--R:#4fb0ff;--E:#c084ff;--L:#ffc23d;--M:#ff5c8a}
+/* VOICE: cute, chunky, sunny; a sticker-book gacha game.
+   IDEA: a daytime onsen where yuzu summons capybaras, and a beach where pelicans pick fights.
+   PICTURE: thick-outlined capybaras with blush cheeks and a thing on their head; the Watermelon Capy soaking.
+   COLOUR and TYPE: sky blue ground, white sticker panels with dark brown outlines, yuzu orange accent; Fredoka + Nunito.
+   LAYOUT: top bar with tabs and yuzu; summon banner and rates; collection grid; battle arena with action bar. */
+:root{color-scheme:light;--bg:#bfe8f6;--card:#fff;--ink:#3a2418;--mute:#7a6253;--yuzu:#ffa62b;--sky:#e6f7fc;--C:#8c9ba5;--R:#2f8fe0;--E:#9b5de5;--L:#f0a202;--M:#ff4f7b;--ol:3px solid var(--ink)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#16606e,transparent),var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:radial-gradient(900px 500px at 80% 0,#e9f9ff,transparent),var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px}
-button:focus-visible{outline:3px solid var(--yuzu);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer;border:var(--ol);border-radius:16px;min-height:44px;padding:10px 18px;background:#fff;box-shadow:0 4px 0 var(--ink);font-weight:800;transition:transform .08s}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--R);outline-offset:3px}
 .wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,14px)}
-header{position:sticky;top:0;z-index:5;background:rgba(11,54,64,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:var(--ol)}
+.bar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding-block:10px}
 .logo{font-size:26px;display:flex;align-items:center;gap:8px;margin-right:auto}
-.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,var(--yuzu) 55%,#e07b00);display:inline-block}
+.yz{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd88a,var(--yuzu) 60%);border:2px solid var(--ink);display:inline-block;vertical-align:-3px}
+.logo .yz{width:26px;height:26px}
 .tabs{display:flex;gap:6px}
-.tabs a{color:var(--mute);text-decoration:none;font-weight:800;padding:10px 14px;border-radius:12px;min-height:44px;display:flex;align-items:center}
-.tabs a.on{background:var(--panel);color:var(--ink)}
-.purse{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:4px 4px 4px 12px;font-weight:800;white-space:nowrap}
-.purse button{min-height:36px;padding:6px 12px;border-radius:99px;background:var(--panel);font-size:14px}
-.yz{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,var(--yuzu) 55%,#e07b00);display:inline-block;vertical-align:-2px}
+.tabs a{color:var(--mute);text-decoration:none;font-weight:800;padding:8px 14px;border-radius:14px;min-height:44px;display:flex;align-items:center;border:3px solid transparent}
+.tabs a.on{background:var(--sky);color:var(--ink);border-color:var(--ink)}
+.purse{display:flex;align-items:center;gap:8px;border:var(--ol);border-radius:99px;padding:3px 3px 3px 12px;font-weight:800;white-space:nowrap;background:#fff}
+.purse button{min-height:34px;padding:4px 12px;border-radius:99px;font-size:14px;box-shadow:none;border-width:2px;background:#ffe2b0}
 main{padding-block:22px 60px}
 .view{display:none}.view.on{display:block}
-.banner{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/7;min-height:260px;background:#08262e}
+.panel{background:var(--card);border:var(--ol);border-radius:24px;padding:20px;box-shadow:0 6px 0 var(--ink)}
+.banner{position:relative;border:var(--ol);border-radius:28px;overflow:hidden;aspect-ratio:16/7;min-height:260px;box-shadow:0 6px 0 var(--ink);background:#9fdcf2}
 .banner svg{position:absolute;inset:0;width:100%;height:100%}
 .btext{position:absolute;left:clamp(16px,4%,40px);top:clamp(16px,8%,44px);max-width:46%}
-.btext h1{font-size:clamp(30px,5vw,52px);text-wrap:balance}
-.btext p{margin:8px 0 0;color:var(--mute);font-size:clamp(14px,1.6vw,17px)}
-.tag{display:inline-block;font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px;background:var(--M);color:#fff;margin-bottom:10px}
-.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:18px}
-.panel{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:20px}
+.btext h1{font-size:clamp(30px,5vw,52px);text-wrap:balance;color:#fff;paint-order:stroke;-webkit-text-stroke:7px var(--ink)}
+.btext p{margin:10px 0 0;font-weight:800;font-size:clamp(14px,1.6vw,17px);background:#fff;border:var(--ol);border-radius:14px;padding:6px 12px;display:inline-block}
+.tag{display:inline-block;font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--M);color:#fff;border:var(--ol);margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:22px}
 .pulls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pull{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px;font-family:Fredoka,sans-serif;font-size:clamp(18px,4.6vw,22px);font-weight:600;background:linear-gradient(#ffcb47,#f29a00);color:#3a1f00;box-shadow:0 5px 0 #b86a00;transition:transform .1s}
-.pull.ten{background:linear-gradient(#ff8a65,#e9503a);color:#fff;box-shadow:0 5px 0 #a3301f}
-.pull:active{transform:translateY(3px);box-shadow:0 2px 0 #8a4f00}
-.pull small{font:800 14px Nunito,sans-serif;opacity:.85}
-.pull:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
-.meter{height:12px;border-radius:99px;background:var(--bg);overflow:hidden;margin:8px 0 4px}
-.meter b{display:block;height:100%;background:linear-gradient(90deg,var(--L),var(--M));border-radius:99px;transition:width .4s}
+.pull{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;font:600 clamp(18px,4.6vw,22px) Fredoka,sans-serif;background:#ffc94a}
+.pull.ten{background:#ff8a65}
+.pull small{font:800 14px Nunito,sans-serif}
+.meter{height:16px;border-radius:99px;background:var(--sky);border:var(--ol);overflow:hidden;margin:8px 0 4px}
+.meter b{display:block;height:100%;background:linear-gradient(90deg,var(--L),var(--M));transition:width .4s}
 .note{color:var(--mute);font-size:14px;margin:6px 0 0}
-.msg{min-height:22px;color:var(--lantern);font-weight:800;font-size:14px;margin-top:8px}
-.rates h2,.panel h2{font-size:22px;margin-bottom:12px}
-.rate{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;align-items:center;gap:10px;padding:7px 0}
+.msg{min-height:22px;color:#d9480f;font-weight:800;font-size:14px;margin-top:8px}
+.panel h2{font-size:22px;margin-bottom:12px}
+.rate{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;align-items:center;gap:6px 10px;padding:6px 0}
 .rate b{font-family:Fredoka,sans-serif;font-weight:600}
-.rate .bar2{height:10px;background:var(--bg);border-radius:99px;overflow:hidden}
-.rate .bar2 i{display:block;height:100%;border-radius:99px}
+.bar2{height:12px;background:var(--sky);border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.bar2 i{display:block;height:100%}
 .rate span{text-align:right;font-weight:800;white-space:nowrap}
 .minis{display:flex;flex-wrap:wrap;gap:4px;grid-column:2/4}
-.minis svg{width:40px;height:34px;background:var(--bg);border-radius:8px}
-.chead{display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px;margin-bottom:16px}
+.minis svg{width:40px;height:40px;background:var(--sky);border-radius:10px;border:2px solid #d5c6b8}
+.chead{display:flex;flex-wrap:wrap;align-items:end;gap:12px 14px;margin-bottom:16px}
 .chead h1{font-size:clamp(30px,4vw,42px);margin-right:auto}
-.stat{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:8px 14px}
+.stat{background:#fff;border:var(--ol);border-radius:16px;padding:6px 14px}
 .stat b{display:block;font:600 22px Fredoka,sans-serif}.stat small{color:var(--mute);font-size:13px}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.filters button{background:var(--bg2);border:1px solid var(--line);min-height:40px;padding:6px 14px;font-weight:800;font-size:14px}
-.filters button.on{background:var(--ink);color:var(--bg)}
-.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.cc{position:relative;text-align:left;background:var(--bg2);border:2px solid color-mix(in srgb,var(--rc) 55%,transparent);border-radius:18px;padding:10px;min-height:0}
-.cc .art{background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--rc) 35%,transparent),transparent 70%);border-radius:12px}
-.cc svg{width:100%;height:auto;display:block}
-.cc.no{border-color:var(--line)}.cc.no svg{filter:brightness(0) opacity(.35)}.cc.no .art{background:var(--bg)}
-.cc h3{font-size:17px;margin-top:6px}
-.cc .st{color:var(--rc);font-size:13px;letter-spacing:1px}
-.cc .x{position:absolute;top:8px;right:8px;background:var(--bg);border-radius:99px;font-weight:800;font-size:13px;padding:2px 8px}
-.reset{background:none;color:var(--mute);text-decoration:underline;font-size:14px;margin-top:24px;padding:8px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{min-height:40px;padding:6px 14px;font-size:14px;box-shadow:0 3px 0 var(--ink)}
+.filters button.on{background:var(--ink);color:#fff}
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.cc{position:relative;text-align:left;padding:10px;border-radius:20px;background:#fff}
+.cc .art{background:radial-gradient(circle at 50% 65%,color-mix(in srgb,var(--rc) 30%,#fff),var(--sky) 72%);border-radius:14px;border:2px solid color-mix(in srgb,var(--rc) 60%,#fff)}
+.cc svg,.face svg,.dlg svg,.unit svg,.pick svg{width:100%;height:auto;display:block}
+.cc.no svg{filter:brightness(0) opacity(.22)}.cc.no .art{background:var(--sky);border-color:#d5c6b8}
+.cc h3{font-size:17px;margin-top:8px}
+.st{color:var(--rc);font-size:13px;letter-spacing:1px;font-weight:800}
+.cc .x{position:absolute;top:14px;right:14px;background:#fff;border:2px solid var(--ink);border-radius:99px;font-weight:800;font-size:13px;padding:0 8px}
+.reset{background:none;border:0;box-shadow:none;color:var(--mute);text-decoration:underline;font-size:14px;margin-top:24px;padding:8px 0}
 /* overlay */
-.ov{position:fixed;inset:0;z-index:20;background:rgba(4,22,27,.94);display:none;overflow:auto;padding:24px 14px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(32,74,92,.9);display:none;overflow:auto;padding:24px 14px}
 .ov.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .spring{position:relative;width:min(380px,80vw);height:min(380px,80vw);display:grid;place-items:center}
-.pool{position:absolute;bottom:18%;width:90%;height:34%;border-radius:50%;background:radial-gradient(#3fc7d8,#0f6878 70%);box-shadow:0 0 0 10px #4d3b33,0 0 0 18px #6b544a}
+.pool{position:absolute;bottom:18%;width:90%;height:34%;border-radius:50%;background:#7fd4ec;border:5px solid var(--ink);box-shadow:0 0 0 14px #cbbfb2,0 0 0 18px var(--ink)}
 .glow .pool{animation:glow 1s .7s ease-out forwards}
-@keyframes glow{to{background:radial-gradient(#fff,var(--rc) 45%,#0f6878 85%);box-shadow:0 0 0 10px #4d3b33,0 0 0 18px #6b544a,0 0 90px 30px var(--rc)}}
-.drop{position:absolute;bottom:34%;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,var(--yuzu) 55%,#e07b00);animation:drop .7s cubic-bezier(.5,0,1,.6) forwards}
+@keyframes glow{to{background:radial-gradient(#fff,var(--rc) 55%);box-shadow:0 0 0 14px #cbbfb2,0 0 0 18px var(--ink),0 0 90px 40px var(--rc)}}
+.drop{position:absolute;bottom:34%;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd88a,var(--yuzu) 60%);border:4px solid var(--ink);animation:drop .7s cubic-bezier(.5,0,1,.6) forwards}
 @keyframes drop{from{transform:translateY(-70vh)}90%{transform:translateY(0) scale(1.1,.9)}to{transform:translateY(10px) scale(.2);opacity:0}}
-.ripple{position:absolute;bottom:22%;width:30%;height:12%;border:3px solid var(--rc);border-radius:50%;opacity:0;animation:rip 1s .7s ease-out 2}
+.ripple{position:absolute;bottom:22%;width:30%;height:12%;border:4px solid #fff;border-radius:50%;opacity:0;animation:rip 1s .7s ease-out 2}
 @keyframes rip{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(2.4)}}
-.ovt{font:600 22px Fredoka,sans-serif;margin-top:16px;text-align:center}
+.ovt{font:600 24px Fredoka,sans-serif;margin-top:18px;text-align:center;color:#fff}
+.ov .note{color:#d7eef5}
 .ov.myth .pool{animation:glow 1s .7s ease-out forwards,hue 1.2s 1.2s linear infinite}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
 .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;width:min(900px,100%)}
@@ -93,44 +94,80 @@ main{padding-block:22px 60px}
 .card{perspective:900px;aspect-ratio:3/4.2;cursor:pointer}
 .inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.4,.6,1);transform-style:preserve-3d}
 .card.open .inner{transform:rotateY(180deg)}
-.back,.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.back{background:repeating-linear-gradient(45deg,#12505c 0 10px,#0f4652 10px 20px);border:3px solid var(--rc);box-shadow:0 0 18px color-mix(in srgb,var(--rc) 60%,transparent);display:grid;place-items:center}
-.back i{width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,var(--yuzu) 55%,#e07b00)}
-.face{transform:rotateY(180deg);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc) 45%,#135866),#0d3d47 75%);border:3px solid var(--rc);display:flex;flex-direction:column;padding:8%;box-shadow:0 0 26px color-mix(in srgb,var(--rc) 70%,transparent)}
-.face svg{width:100%;height:auto;margin-top:auto}
+.back,.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4px solid var(--ink)}
+.back{background:radial-gradient(circle,#fff 18%,transparent 19%) 0 0/28px 28px,var(--rc);display:grid;place-items:center;box-shadow:0 0 22px var(--rc)}
+.back i{width:40%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd88a,var(--yuzu) 60%);border:4px solid var(--ink)}
+.face{transform:rotateY(180deg);background:radial-gradient(circle at 50% 45%,#fff,color-mix(in srgb,var(--rc) 35%,#fff) 80%);display:flex;flex-direction:column;padding:8%;box-shadow:0 0 26px var(--rc)}
+.face svg{margin-top:auto}
 .face h3{font-size:clamp(13px,1.8vw,20px);margin-top:auto;text-align:center}
-.face .st{color:var(--rc);text-align:center;font-size:clamp(11px,1.3vw,15px);letter-spacing:1px}
+.face .st{text-align:center;font-size:clamp(11px,1.3vw,15px)}
 .one .face h3{font-size:24px}.one .face .st{font-size:17px}
-.new{position:absolute;top:6px;left:6px;background:var(--lantern);color:#fff;font-weight:800;font-size:11px;padding:2px 7px;border-radius:99px}
-.r-M .face{border-color:transparent;background:radial-gradient(circle at 50% 40%,#7a2c55,#0d3d47 75%) padding-box,linear-gradient(90deg,#ff5c8a,#ffc23d,#7cf29c,#4fb0ff,#c084ff,#ff5c8a) border-box;background-size:100% 100%,300% 100%;animation:rb 3s linear infinite}
+.new{position:absolute;top:6px;left:6px;background:#ff6b3d;color:#fff;font-weight:800;font-size:11px;padding:1px 7px;border-radius:99px;border:2px solid var(--ink)}
+.r-M .face{background:radial-gradient(circle at 50% 45%,#fff 30%,transparent 80%),linear-gradient(90deg,#ff9ab5,#ffd36b,#a8f0b8,#9fd2ff,#d7b4ff,#ff9ab5);background-size:100% 100%,300% 100%;animation:rb 3s linear infinite}
 @keyframes rb{to{background-position:0 0,300% 0}}
 .acts{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center;visibility:hidden}
 .acts.on{visibility:visible}
-.acts button{background:var(--panel);font-weight:800}
-.acts .go{background:var(--yuzu);color:#3a1f00}
-.conf{position:fixed;width:10px;height:14px;top:-20px;z-index:30;pointer-events:none;animation:fall linear forwards}
+.go{background:#ffc94a}
+.conf{position:fixed;width:10px;height:14px;top:-20px;z-index:30;pointer-events:none;border:2px solid var(--ink);animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.dlg{background:var(--bg2);border:3px solid var(--rc);border-radius:24px;padding:22px;width:min(420px,100%);text-align:center}
-.dlg svg{width:80%;height:auto}
+.dlg{background:#fff;border:4px solid var(--ink);box-shadow:0 0 0 6px var(--rc);border-radius:26px;padding:22px;width:min(420px,100%);text-align:center}
+.dlg svg{width:72%;margin:0 auto}
 .dlg h2{font-size:30px}.dlg p{color:var(--mute)}
-.dlg dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+.dlg dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
 .dlg dt{font-size:13px;color:var(--mute)}.dlg dd{margin:0;font:600 20px Fredoka,sans-serif}
+.skill{background:var(--sky);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;text-align:left;font-size:14px}
 .steam{animation:steam 6s ease-in-out infinite}
-@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.5}100%{transform:translateY(-60px);opacity:0}}
-@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.banner{aspect-ratio:auto;height:340px}.btext{max-width:70%}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;transition-duration:.01s!important}}
+@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.9}100%{transform:translateY(-60px);opacity:0}}
+/* battle */
+.arena{position:relative;border:var(--ol);border-radius:28px;box-shadow:0 6px 0 var(--ink);overflow:hidden;background:linear-gradient(#9fdcf2 0 46%,#5cc3e0 46% 60%,#f5dca4 60%);padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end;min-height:300px}
+.vs{font:700 26px Fredoka,sans-serif;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke;align-self:center}
+.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+.unit{position:relative;text-align:center;border-radius:18px;padding:6px 4px;border:3px solid transparent;transition:transform .2s}
+.unit b{display:block;font:600 14px Fredoka,sans-serif;line-height:1.1}
+.unit small{font-size:12px;font-weight:800;color:var(--ink)}
+.hpb{height:12px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:0 6px 4px}
+.hpb i{display:block;height:100%;background:#58c96b;transition:width .35s}
+.foe .hpb i{background:#ff6b6b}
+.unit.act{border-color:var(--ink);background:rgba(255,255,255,.75);box-shadow:0 4px 0 var(--ink)}
+.foe{cursor:pointer}
+.foe.tgt{border-color:#ff6b6b;background:rgba(255,255,255,.6)}
+.foe.tgt::after{content:'Target';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#ff6b6b;color:#fff;font-size:11px;font-weight:800;border:2px solid var(--ink);border-radius:99px;padding:0 8px}
+.unit.dead{filter:grayscale(1);opacity:.4}
+.unit.lunge{animation:lunge .45s}.foe.lunge{animation:lungeL .45s}
+@keyframes lunge{50%{transform:translateX(22px) rotate(4deg)}}
+@keyframes lungeL{50%{transform:translateX(-22px) rotate(-4deg)}}
+.unit.hit svg{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.unit.heal svg{animation:pulse .5s}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.pop{position:absolute;left:50%;top:30%;font:700 22px Fredoka,sans-serif;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke;pointer-events:none;animation:pop .9s ease-out forwards}
+@keyframes pop{from{transform:translate(-50%,0) scale(.6)}30%{transform:translate(-50%,-14px) scale(1.15)}to{transform:translate(-50%,-40px);opacity:0}}
+.shieldb{position:absolute;top:10px;left:10px;background:#fff;border:2px solid var(--ink);border-radius:99px;font-size:12px;font-weight:800;padding:2px 10px}
+.bpanel{margin-top:20px}
+.bpanel h2{font-size:22px;margin-bottom:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.btns button{flex:1 1 200px;text-align:left;display:flex;flex-direction:column;align-items:flex-start}
+.btns button small{font-weight:700;color:var(--mute);font-size:13px}
+.atk{background:#ffc94a}.sk{background:#a8e6ff}
+.log{background:var(--sky);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;min-height:44px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
+.pick button{padding:6px;border-radius:16px;font-size:13px;line-height:1.15;box-shadow:0 3px 0 var(--ink)}
+.pick button.in{background:#ffe2b0}
+.empty{text-align:center;padding:20px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.banner{aspect-ratio:auto;height:340px}.btext{max-width:72%}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.arena{grid-template-columns:minmax(0,1fr);background:linear-gradient(#9fdcf2 0 30%,#5cc3e0 30% 40%,#f5dca4 40%)}.vs{justify-self:center}.unit b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="logo f"><i></i>Capy Springs</div>
-  <nav class="tabs"><a href="#summon" id="t-summon">Summon</a><a href="#collection" id="t-collection">Collection</a></nav>
+  <div class="logo f"><span class="yz"></span>Capy Springs</div>
+  <nav class="tabs"><a href="#summon" id="t-summon">Summon</a><a href="#collection" id="t-collection">Collection</a><a href="#battle" id="t-battle">Battle</a></nav>
   <div class="purse"><span class="yz"></span><span id="yuzu">0</span><button id="soak" title="Get free yuzu">+1,000</button></div>
 </div></header>
 <main class="wrap">
   <section class="view" id="v-summon">
     <div class="banner"><svg id="scene" viewBox="0 0 1000 440" preserveAspectRatio="xMaxYMax slice"></svg>
-      <div class="btext"><span class="tag">Mythic featured</span><h1>The Watermelon Capy is in the spring</h1><p>Drop a yuzu into the hot spring and see which capybara climbs out.</p></div>
+      <div class="btext"><span class="tag">Mythic featured</span><h1>The Watermelon Capy is in the spring</h1><p>Drop a yuzu in and see who climbs out.</p></div>
     </div>
     <div class="grid2">
       <div class="panel">
@@ -139,12 +176,12 @@ main{padding-block:22px 60px}
           <button class="pull ten" id="p10">Summon ×10<small><span class="yz"></span> 1,000</small></button>
         </div>
         <div class="msg" id="msg"></div>
-        <h2 style="font-size:18px;margin-top:6px">Lucky meter</h2>
+        <h2 style="font-size:18px">Lucky meter</h2>
         <div class="meter"><b id="pityBar"></b></div>
         <p class="note" id="pityTxt"></p>
-        <p class="note">A 10-pull always includes at least one Rare or better.</p>
+        <p class="note">A 10-pull always includes at least one Rare or better. Win battles to earn more yuzu.</p>
       </div>
-      <div class="panel rates"><h2>Summon rates</h2><div id="rates"></div></div>
+      <div class="panel"><h2>Summon rates</h2><div id="rates"></div></div>
     </div>
   </section>
   <section class="view" id="v-collection">
@@ -157,176 +194,296 @@ main{padding-block:22px 60px}
     <div class="coll" id="coll"></div>
     <button class="reset" id="reset">Reset my save</button>
   </section>
+  <section class="view" id="v-battle">
+    <div class="chead"><h1>Pelican Beach</h1>
+      <div class="stat"><b id="bStage">1</b><small>stage</small></div>
+      <div class="stat"><b id="bBest">0</b><small>best cleared</small></div>
+    </div>
+    <div class="arena" id="arena"></div>
+    <div class="panel bpanel" id="bpanel"></div>
+  </section>
 </main>
 <div class="ov" id="ov"></div>
 <script>
 {
-const RAR={C:{n:'Common',rate:60,s:1,p:100},R:{n:'Rare',rate:25,s:2,p:220},E:{n:'Epic',rate:10,s:3,p:450},L:{n:'Legendary',rate:4,s:4,p:900},M:{n:'Mythic',rate:1,s:5,p:1800}};
+const RAR={C:{n:'Common',rate:60,s:1,p:100,hp:120,atk:18},R:{n:'Rare',rate:25,s:2,p:220,hp:150,atk:24},E:{n:'Epic',rate:10,s:3,p:450,hp:190,atk:32},L:{n:'Legendary',rate:4,s:4,p:900,hp:240,atk:42},M:{n:'Mythic',rate:1,s:5,p:1800,hp:300,atk:55}};
 const ORD=['C','R','E','L','M'],PITY=60,KEY='capySprings.v1';
 const CAPYS=[
- {id:'classic',n:'Classic Capy',r:'C',b:'#a8754a',d:'Just a capybara. Perfectly calm about it.'},
- {id:'sleepy',n:'Sleepy Capy',r:'C',b:'#b4865c',eyes:'closed',a:['zzz'],d:'Has been napping since Tuesday.'},
- {id:'muddy',n:'Muddy Capy',r:'C',b:'#8a5d3b',a:['mud'],d:'Found the one mud puddle in the spring.'},
- {id:'yuzu',n:'Yuzu Capy',r:'C',b:'#a8754a',a:['yuzu'],d:'Balances a yuzu on its head. Very proud.'},
- {id:'snack',n:'Snacky Capy',r:'C',b:'#9c6b43',a:['grass'],d:'Always chewing. Never in a hurry.'},
- {id:'baby',n:'Baby Capy',r:'R',b:'#c99c70',baby:1,a:['blush'],d:'Tiny, round, and follows everyone around.'},
- {id:'bath',n:'Bath Capy',r:'R',b:'#a8754a',a:['water','towel'],d:'Will not leave the hot spring. Ever.'},
- {id:'ducky',n:'Ducky Capy',r:'R',b:'#a8754a',a:['duck'],d:'A duck lives on its head now. They are friends.'},
- {id:'blossom',n:'Blossom Capy',r:'R',b:'#b8835a',a:['flowers','blush'],d:'Wears a fresh flower crown every spring.'},
- {id:'ninja',n:'Ninja Capy',r:'E',b:'#6f4a31',a:['ninja'],d:'Moves silently. Mostly because it is asleep.'},
- {id:'wizard',n:'Wizard Capy',r:'E',b:'#a8754a',a:['wizard'],d:'Knows one spell: making the water warmer.'},
- {id:'knight',n:'Knight Capy',r:'E',b:'#9c6b43',a:['knight'],d:'Sworn protector of the snack basket.'},
- {id:'king',n:'King Capy',r:'L',b:'#a8754a',a:['cape','crown'],d:'Rules the spring by sitting in the warmest spot.'},
- {id:'astro',n:'Astro Capy',r:'L',b:'#b4865c',a:['astro'],d:'First capybara on the moon. Found it relaxing.'},
- {id:'melon',n:'Watermelon Capy',r:'M',skin:'melon',a:['leaf'],d:'Sweet, juicy and impossibly rare.'},
- {id:'cosmic',n:'Cosmic Capy',r:'M',skin:'cosmic',a:['halo'],d:'Made of stardust and quiet confidence.'}
+ {id:'classic',n:'Classic Capy',r:'C',b:'#d9a066',d:'Just a capybara. Perfectly calm about it.',sk:['Chill Bump','hit',2]},
+ {id:'sleepy',n:'Sleepy Capy',r:'C',b:'#e0ae78',eyes:'arc',a:['zzz'],d:'Has been napping since Tuesday.',sk:['Power Nap','self',.45]},
+ {id:'muddy',n:'Muddy Capy',r:'C',b:'#b98353',a:['mud'],d:'Found the one mud puddle in the spring.',sk:['Mud Splash','all',.8]},
+ {id:'yuzu',n:'Yuzu Capy',r:'C',b:'#d9a066',a:['yuzu'],d:'Balances a yuzu on its head. Very proud.',sk:['Yuzu Toss','hit',2.2]},
+ {id:'snack',n:'Snacky Capy',r:'C',b:'#cf955c',a:['grass'],d:'Always chewing. Never in a hurry.',sk:['Snack Share','heal',.15]},
+ {id:'baby',n:'Baby Capy',r:'R',b:'#e8bb8a',baby:1,eyes:'dot',d:'Tiny, round, and follows everyone around.',sk:['Puppy Eyes','shield',0]},
+ {id:'bath',n:'Bath Capy',r:'R',b:'#d9a066',eyes:'arc',a:['water','towel'],d:'Will not leave the hot spring. Ever.',sk:['Warm Soak','heal',.25]},
+ {id:'ducky',n:'Ducky Capy',r:'R',b:'#d9a066',eyes:'dot',a:['duck'],d:'A duck lives on its head now. They are friends.',sk:['Duck Dive','all',1]},
+ {id:'blossom',n:'Blossom Capy',r:'R',b:'#e3aa76',eyes:'arc',a:['flowers'],d:'Wears a fresh flower crown every spring.',sk:['Petal Breeze','heal',.22]},
+ {id:'ninja',n:'Ninja Capy',r:'E',b:'#a8744a',eyes:'brow',a:['ninja'],d:'Moves silently. Mostly because it is asleep.',sk:['Shadow Nip','hit',3]},
+ {id:'wizard',n:'Wizard Capy',r:'E',b:'#d9a066',eyes:'dot',a:['wizard'],d:'Knows one spell: making the water warmer.',sk:['Steam Spell','all',1.3]},
+ {id:'knight',n:'Knight Capy',r:'E',b:'#cf955c',a:['cape2','knight'],d:'Sworn protector of the snack basket.',sk:['Shield Wall','shield',0]},
+ {id:'king',n:'King Capy',r:'L',b:'#d9a066',eyes:'arc',a:['cape','crown'],d:'Rules the spring by sitting in the warmest spot.',sk:['Royal Decree','all',1.5]},
+ {id:'astro',n:'Astro Capy',r:'L',b:'#e0ae78',eyes:'dot',a:['astro'],d:'First capybara on the moon. Found it relaxing.',sk:['Moon Slam','hit',3.6]},
+ {id:'melon',n:'Watermelon Capy',r:'M',skin:'melon',eyes:'x',a:['leaf'],d:'Sweet, juicy and impossibly rare.',sk:['Seed Barrage','all',2.1]},
+ {id:'cosmic',n:'Cosmic Capy',r:'M',skin:'cosmic',eyes:'arc',a:['halo'],d:'Made of stardust and quiet confidence.',sk:['Starfall','allheal',1.8]}
 ];
+const FOES={peli:{n:'Pelican',hp:110,atk:14},grump:{n:'Grumpy Pelican',hp:170,atk:19,v:'grump'},pouch:{n:'Pouch Pelican',hp:140,atk:16,v:'pouch',sp:'gulp'},boss:{n:'Admiral Pelican',hp:520,atk:28,v:'boss',sp:'gust'}};
 const $=s=>document.querySelector(s);
-let S={yuzu:3000,owned:{},pity:0,total:0};
+let S={yuzu:3000,owned:{},pity:0,total:0,team:[],stage:1,best:0};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')S={...S,...v}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let uid=0;
-const shade=(h,f)=>{const n=parseInt(h.slice(1),16);const c=[n>>16,n>>8&255,n&255].map(x=>Math.max(0,Math.min(255,Math.round(f<1?x*f:x+(255-x)*(f-1)))));return'#'+c.map(x=>x.toString(16).padStart(2,'0')).join('')};
-const BODY='M30 110C30 70 70 58 110 60C150 62 168 85 168 110C168 138 140 146 100 146C55 146 30 138 30 110Z';
-const HEAD='M118 72C116 50 132 38 152 40C170 41 186 50 188 70L190 92C190 106 180 112 166 112L142 112C126 112 118 102 118 90Z';
-const inset=(d,cx,cy,k,fill)=>`<path d="${d}" fill="${fill}" transform="translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})"/>`;
+const O='#3a2418';let uid=0;
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16);return'#'+[n>>16,n>>8&255,n&255].map(x=>Math.max(0,Math.min(255,Math.round(f<1?x*f:x+(255-x)*(f-1))))).map(x=>x.toString(16).padStart(2,'0')).join('')};
+const ol=(w=5)=>`stroke="${O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const BODY='M24 182C14 128 24 72 70 54C104 40 156 44 174 80C188 108 186 150 180 182Z';
+const ins=(k,fill)=>`<path d="${BODY}" fill="${fill}" transform="translate(102 120) scale(${k}) translate(-102 -120)"/>`;
+const flower=(x,y,c)=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<circle r="7" cy="-8" transform="rotate(${a})" fill="${c}" ${ol(3)}/>`).join('')}<circle r="5" fill="#ffd166" ${ol(3)}/></g>`;
+const spark=(x,y,s,c='#fff')=>`<path d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z" fill="${c}" ${ol(2.5)}/>`;
 const ACC={
- zzz:()=>`<g fill="#e6f7ff" font-family="Fredoka,sans-serif" font-weight="700"><text x="176" y="34" font-size="16">z</text><text x="186" y="18" font-size="22">Z</text></g>`,
- mud:()=>`<g fill="#5a3820" opacity=".75"><ellipse cx="70" cy="96" rx="14" ry="8"/><ellipse cx="108" cy="124" rx="18" ry="7"/><ellipse cx="50" cy="126" rx="8" ry="5"/><ellipse cx="160" cy="58" rx="7" ry="5"/></g>`,
- yuzu:()=>`<circle cx="150" cy="28" r="14" fill="#ffb703"/><circle cx="145" cy="23" r="4" fill="#ffe08a"/><path d="M150 14q8-10 16-4q-8 6-16 4z" fill="#52b788"/>`,
- grass:()=>`<g stroke="#52b788" stroke-width="3" stroke-linecap="round" fill="none"><path d="M182 100q8 4 14-6"/><path d="M180 102q12 8 18 2"/><path d="M178 100q4-10 12-14"/></g>`,
- blush:()=>`<ellipse cx="164" cy="82" rx="7" ry="4" fill="#ff8fa3" opacity=".75"/>`,
- water:()=>`<path d="M0 120q20-8 40 0t40 0t40 0t40 0t40 0V170H0z" fill="#4cc9e0" opacity=".85"/><path d="M10 124q15-6 30 0M90 126q15-6 30 0" stroke="#d9f6ff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
- towel:()=>`<rect x="130" y="28" width="40" height="16" rx="7" fill="#fff"/><rect x="130" y="34" width="40" height="4" fill="#ff8fa3"/>`,
- duck:()=>`<ellipse cx="148" cy="34" rx="15" ry="9" fill="#ffd60a"/><circle cx="160" cy="22" r="8" fill="#ffd60a"/><path d="M167 21l8 2-8 3z" fill="#fb8500"/><circle cx="162" cy="20" r="1.6" fill="#222"/><path d="M136 32q-6-4-4 4" fill="#f4c300"/>`,
- flowers:()=>[132,150,168].map((x,i)=>`<g transform="translate(${x} ${i==1?36:42})">${[0,72,144,216,288].map(a=>`<ellipse rx="4" ry="7" transform="rotate(${a}) translate(0 -6)" fill="${['#ffafcc','#fff','#cdb4db'][i]}"/>`).join('')}<circle r="3.5" fill="#ffd166"/></g>`).join(''),
- ninja:()=>`<path d="M119 52Q152 42 186 56L188 68Q152 56 118 66Z" fill="#1d3557"/><path d="M122 58q-22-6-34 6q16-2 30 2q-18 6-24 18q14-12 30-14z" fill="#1d3557"/><circle cx="156" cy="62" r="6" fill="#f1faee"/><circle cx="157" cy="62" r="3.5" fill="#1b1b1b"/><g transform="translate(60 80) rotate(20)" fill="#adb5bd"><path d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z"/><circle r="2" fill="#495057"/></g>`,
- wizard:()=>`<path d="M126 48L178 46L162-4Z" fill="#3a2e8f"/><ellipse cx="152" cy="47" rx="34" ry="7" fill="#2b2170"/><g fill="#ffd166"><circle cx="150" cy="30" r="2.5"/><circle cx="160" cy="14" r="2"/><path d="M142 18l2 4 4 1-4 1-2 4-2-4-4-1 4-1z"/></g>`,
- knight:()=>`<path d="M118 70C116 44 134 30 154 30C176 30 190 46 190 62L118 62Z" fill="#ced4da"/><path d="M118 62H190V67H118Z" fill="#868e96"/><path d="M150 30q-6-22 10-26q-2 14 6 26z" fill="#e63946"/><path d="M138 44h40" stroke="#495057" stroke-width="3" stroke-linecap="round"/><g transform="translate(36 108)"><path d="M0-22h26v18q0 16-13 24q-13-8-13-24z" fill="#457b9d" stroke="#ced4da" stroke-width="3"/><path d="M13-18v32M3-6h20" stroke="#ffd166" stroke-width="3"/></g>`,
- cape:()=>`<path d="M128 62Q80 50 42 88Q26 116 34 142Q66 134 98 138Q88 100 128 84Z" fill="#c1121f"/><path d="M34 142Q66 134 98 138" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><g fill="#222"><circle cx="50" cy="139" r="1.6"/><circle cx="72" cy="136" r="1.6"/><circle cx="90" cy="137" r="1.6"/></g><path d="M128 62Q80 50 42 88" stroke="#ffd166" stroke-width="3" fill="none"/>`,
- crown:()=>`<path d="M132 44L136 18L146 32L154 12L162 32L172 18L174 44Z" fill="#ffc23d" stroke="#e09f00" stroke-width="2"/><circle cx="154" cy="36" r="3.5" fill="#e63946"/><circle cx="142" cy="38" r="2.5" fill="#4fb0ff"/><circle cx="166" cy="38" r="2.5" fill="#52b788"/>`,
- astro:()=>`<circle cx="154" cy="74" r="48" fill="#bde0fe" opacity=".22" stroke="#e9f5ff" stroke-width="4"/><path d="M124 46a40 40 0 0 1 30-14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/><path d="M110 118q44 14 88-2" stroke="#adb5bd" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M154 26V8" stroke="#adb5bd" stroke-width="3"/><circle cx="154" cy="6" r="5" fill="#ff5c8a"/>`,
- leaf:()=>`<path d="M150 42q-4-16 6-22" stroke="#2b9348" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M156 22q16-12 26 0q-14 10-26 0z" fill="#55a630"/><path d="M152 28q-10-14-22-6q8 12 22 6z" fill="#80b918"/>`,
- halo:()=>`<ellipse cx="152" cy="24" rx="22" ry="6" fill="none" stroke="#ffd166" stroke-width="4"/><g fill="#fff"><path d="M24 50l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M186 120l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><circle cx="60" cy="30" r="2"/></g>`
+ zzz:()=>`<g font-family="Fredoka,sans-serif" font-weight="700" fill="#fff" stroke="${O}" stroke-width="4" paint-order="stroke"><text x="146" y="42" font-size="34">z</text><text x="166" y="16" font-size="48">Z</text></g>`,
+ mud:()=>`<g fill="#8a5a36"><path d="M52 120q10-12 22-4q12 2 6 14q-8 10-22 4q-12-4-6-14z"/><path d="M110 150q12-6 20 2q4 10-8 12q-14 2-12-14z"/><circle cx="90" cy="70" r="7"/><circle cx="56" cy="160" r="6"/></g>`,
+ yuzu:()=>`<circle cx="110" cy="28" r="22" fill="#ffa62b" ${ol()}/><path d="M98 20q6-8 14-6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><path d="M110 7q2-14 14-12q2 12-14 12z" fill="#6cc36b" ${ol(4)}/>`,
+ grass:()=>`<g fill="#8fdc6e" ${ol(3.5)}><path d="M150 132q10 2 30-14q-6 16-26 22z"/><path d="M152 136q16 8 34 0q-14 14-34 6z"/></g>`,
+ water:()=>`<path d="M-10 156q20-10 40 0t40 0t40 0t40 0t40 0t40 0V200H-10Z" fill="#8fdcf0"/><path d="M-10 156q20-10 40 0t40 0t40 0t40 0t40 0t40 0" fill="none" ${ol()}/><path d="M20 172q10-5 20 0M120 176q10-5 20 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ towel:()=>`<rect x="80" y="28" width="58" height="24" rx="11" fill="#fff" ${ol()}/><path d="M84 40H134" stroke="#ff8fab" stroke-width="6"/>`,
+ duck:()=>`<ellipse cx="104" cy="34" rx="24" ry="15" fill="#ffd23f" ${ol()}/><circle cx="122" cy="14" r="13" fill="#ffd23f" ${ol()}/><path d="M133 13l14 4-14 6z" fill="#ff8c42" ${ol(3.5)}/><circle cx="125" cy="11" r="2.6" fill="${O}"/><path d="M92 30q6 6 16 2" stroke="${O}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+ flowers:()=>flower(78,52,'#ffafcc')+flower(108,40,'#fff')+flower(138,50,'#cdb4ff'),
+ ninja:()=>`<path d="M60 64Q110 44 166 68L166 84Q110 60 58 80Z" fill="#2e4a7d" ${ol()}/><path d="M60 72q-24-8-42 4q18 2 36 6q-22 6-30 22q18-14 38-18z" fill="#2e4a7d" ${ol(4)}/><circle cx="112" cy="64" r="6" fill="#fff" ${ol(3)}/><g transform="translate(40 136) rotate(20)">${spark(0,0,14,'#cfd6de')}</g>`,
+ wizard:()=>`<path d="M66 54L152 50L116-18Z" fill="#6a4fd1" ${ol()}/><ellipse cx="110" cy="52" rx="52" ry="11" fill="#5a3fc0" ${ol()}/>${spark(110,22,8,'#ffd166')}${spark(128,0,5,'#ffd166')}`,
+ knight:()=>`<path d="M54 84C52 44 82 28 112 28C146 28 172 46 172 84Z" fill="#d7dde4" ${ol()}/><path d="M54 84H172" ${ol(6)}/><path d="M86 52Q112 44 146 54" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/><path d="M110 30q-10-30 12-40q0 20 10 40z" fill="#ff5a5f" ${ol(4)}/>`,
+ cape2:()=>`<path d="M60 100Q34 130 40 182H82Q66 140 80 104Z" fill="#4f7cc9" ${ol()}/>`,
+ cape:()=>`<path d="M84 58Q42 64 32 110Q26 150 32 182H66Q56 128 88 76Z" fill="#e63946" ${ol()}/><path d="M34 176H64" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M34 176H64" stroke="${O}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`,
+ crown:()=>`<path d="M82 50L86 14L100 32L112 6L124 32L138 14L142 50Z" fill="#ffc83d" ${ol()}/><circle cx="112" cy="38" r="5" fill="#ff5a5f" ${ol(3)}/>`,
+ astro:()=>`<path d="M112 12V-8" ${ol(5)}/><circle cx="112" cy="-12" r="7" fill="#ff5a5f" ${ol(4)}/><circle cx="104" cy="106" r="88" fill="#d9f4ff" fill-opacity=".35" ${ol(6)}/><path d="M44 66Q66 32 104 26" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+ leaf:()=>`<path d="M110 50q-4-18 4-30" ${ol(6)} fill="none"/><path d="M110 50q-4-18 4-30" stroke="#3aa65a" stroke-width="3" fill="none"/><path d="M114 22q14-18 32-8q-14 18-32 8z" fill="#6cc36b" ${ol(4)}/><path d="M112 26q-14-16-30-6q12 16 30 6z" fill="#8fdc6e" ${ol(4)}/>`,
+ halo:()=>`<ellipse cx="108" cy="16" rx="32" ry="9" fill="none" stroke="${O}" stroke-width="11"/><ellipse cx="108" cy="16" rx="32" ry="9" fill="none" stroke="#ffd166" stroke-width="5"/>${spark(18,60,9,'#ffd166')}${spark(186,40,7)}`
 };
-const UNDER=[];
 function capyG(c){
- const id='g'+(++uid),a=c.a||[];
- let body,head,ear,legs,extra='',defs='';
- if(c.skin==='melon'){
-  const g='#2b9348',w='#f1ffe7',r='#ff5d73';
-  ear=g;legs=g;
-  body=`<path d="${BODY}" fill="${g}"/><path d="${BODY}" fill="none" stroke="#1b6b34" stroke-width="5" stroke-dasharray="7 9"/>${inset(BODY,99,103,.9,w)}${inset(BODY,99,103,.85,r)}`;
-  head=`<path d="${HEAD}" fill="${g}"/>${inset(HEAD,154,76,.88,w)}${inset(HEAD,154,76,.82,r)}`;
-  extra=[[60,100,20],[90,86,-15],[120,110,10],[75,124,30],[106,132,-20],[140,124,5],[48,114,-30],[136,94,15],[166,94,-10],[134,80,20]].map(([x,y,t])=>`<ellipse cx="${x}" cy="${y}" rx="2.4" ry="4" fill="#1b1b1b" transform="rotate(${t} ${x} ${y})"/>`).join('');
- }else if(c.skin==='cosmic'){
-  defs=`<radialGradient id="${id}" cx=".4" cy=".35"><stop offset="0" stop-color="#5a4fcf"/><stop offset="1" stop-color="#1e1650"/></radialGradient>`;
-  ear='#151040';legs='#151040';
-  body=`<path d="${BODY}" fill="url(#${id})"/>`;head=`<path d="${HEAD}" fill="url(#${id})"/>`;
-  extra=[[60,96,2],[88,80,1.5],[110,118,2.2],[70,128,1.4],[140,104,1.8],[136,128,1.2],[46,116,1.6],[170,96,1.3],[130,58,1.5],[100,98,1]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')+`<path d="M84 100l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffd166"/>`;
- }else{
-  const dk=shade(c.b,.72),lt=shade(c.b,1.25);ear=dk;legs=dk;
-  body=`<path d="${BODY}" fill="${c.b}"/><path d="M44 92C60 70 90 64 116 66" stroke="${lt}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>`;
-  head=`<path d="${HEAD}" fill="${c.b}"/><path d="M172 54Q190 62 190 84" stroke="${dk}" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round"/>`;
- }
- const big=c.baby,eyes=c.eyes==='closed'?`<path d="M150 64q6 6 12 0" stroke="#2b1a10" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<circle cx="156" cy="64" r="${big?7:4.5}" fill="#2b1a10"/><circle cx="${big?158.5:157.5}" cy="${big?61:62.5}" r="${big?2.6:1.5}" fill="#fff"/>`;
- const face=`<ellipse cx="134" cy="45" rx="8" ry="6" fill="${ear}"/>${eyes}<ellipse cx="183" cy="70" rx="3" ry="2" fill="#3b2416"/><path d="M180 97q-6 4-12 1" stroke="#3b2416" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
- let g=`<ellipse cx="100" cy="150" rx="74" ry="8" fill="#000" opacity=".18"/>${a.filter(x=>UNDER.includes(x)).map(x=>ACC[x]()).join('')}<rect x="48" y="126" width="22" height="24" rx="9" fill="${legs}"/><rect x="120" y="126" width="22" height="24" rx="9" fill="${legs}"/>${body}${extra}${head}${face}${a.filter(x=>!UNDER.includes(x)).map(x=>ACC[x]()).join('')}`;
- if(big)g=`<g transform="translate(26 30) scale(.78)">${g}</g>`;
- return {defs,g};
+ const id='g'+(++uid),a=c.a||[];let main,snout,earC,feet,defs='',extra='';
+ if(c.skin==='melon'){earC='#5bb36a';feet='#2f8a4a';snout='#ff7d93';
+  main=`<path d="${BODY}" fill="#4caf63"/><path d="${BODY}" fill="none" stroke="#2f8a4a" stroke-width="9" stroke-dasharray="8 12"/>${ins(.9,'#f4ffe8')}${ins(.84,'#ff8fa3')}`;
+  extra=[[66,96,20],[76,130,-15],[58,156,10],[104,150,30],[130,74,-20],[150,150,5]].map(([x,y,t])=>`<ellipse cx="${x}" cy="${y}" rx="3.5" ry="6" fill="${O}" transform="rotate(${t} ${x} ${y})"/>`).join('');
+ }else if(c.skin==='cosmic'){earC='#4a3fa8';feet='#241a66';snout='#2c2178';
+  defs=`<radialGradient id="${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#7b6cf0"/><stop offset="1" stop-color="#3a2b9e"/></radialGradient>`;
+  main=`<path d="${BODY}" fill="url(#${id})"/>`;
+  extra=[[64,100,3],[80,150,2.5],[58,132,2],[118,66,2.5],[150,160,2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')+spark(70,76,7,'#ffd166');
+ }else{earC=c.b;feet=shade(c.b,.72);snout=shade(c.b,.78);
+  main=`<path d="${BODY}" fill="${c.b}"/><path d="M62 78Q86 56 120 56" stroke="${shade(c.b,1.35)}" stroke-width="8" fill="none" stroke-linecap="round"/>`;}
+ const e=c.eyes||'line',big=c.baby;
+ const eye={line:`<path d="M90 94H112" ${ol(10)}/>`,arc:`<path d="M90 98Q101 84 112 98" fill="none" ${ol(7)}/>`,dot:`<circle cx="101" cy="94" r="${big?11:9}" fill="${O}"/><circle cx="105" cy="90" r="${big?4:3}" fill="#fff"/>`,x:`<path d="M92 84L106 94L92 104" fill="none" ${ol(7)}/>`,brow:`<path d="M90 96H112" ${ol(9)}/><path d="M88 80L114 86" ${ol(6)}/>`}[e];
+ const under=a.filter(x=>x==='cape2').map(x=>ACC[x]()).join(''),over=a.filter(x=>x!=='cape2').map(x=>ACC[x]()).join('');
+ let g=`<ellipse cx="102" cy="188" rx="86" ry="9" fill="${O}" opacity=".15"/>${under}
+ <ellipse cx="62" cy="60" rx="15" ry="13" fill="${earC}" ${ol()}/><ellipse cx="62" cy="61" rx="7" ry="6" fill="${shade(earC,.7)}"/>
+ ${main}${extra}
+ <circle cx="142" cy="116" r="32" fill="${snout}"/>
+ <path d="M44 182a19 11 0 0 1 38 0Z" fill="${feet}"/><path d="M104 182a21 12 0 0 1 42 0Z" fill="${feet}"/>
+ <path d="${BODY}" fill="none" ${ol(6)}/>
+ <path d="M104 150Q98 166 102 182M146 150Q152 166 148 182" fill="none" ${ol(5)}/>
+ ${eye}
+ <path d="M132 104L142 114L152 104M142 114V128" fill="none" ${ol(5)}/>
+ <ellipse cx="96" cy="124" rx="16" ry="10" fill="#f59a8e"/><path d="M88 129l5-8M95 130l5-8M102 129l5-8" stroke="#e0604f" stroke-width="3" stroke-linecap="round"/>
+ ${over}`;
+ if(big)g=`<g transform="translate(20 38) scale(.8)">${g}</g>`;
+ return{defs,g};
 }
-const capySVG=c=>{const{defs,g}=capyG(c);return`<svg viewBox="-6 -10 212 172" role="img" aria-label="${c.n}"><defs>${defs}</defs>${g}</svg>`};
+const VB='viewBox="-14 -26 228 226"';
+const capySVG=c=>{const{defs,g}=capyG(c);return`<svg ${VB} role="img" aria-label="${c.n}"><defs>${defs}</defs>${g}</svg>`};
+function peliSVG(t){
+ const v=FOES[t].v,body=v==='grump'?'#c9d2db':'#fff',wing=v==='grump'?'#a9b4bf':'#dfe5ea',pouch=v==='pouch'?'#ff8fab':'#ffc48a';
+ return`<svg ${VB} role="img" aria-label="${FOES[t].n}"><ellipse cx="120" cy="190" rx="74" ry="8" fill="${O}" opacity=".15"/>
+ <path d="M106 166v20M140 166v20" ${ol(9)}/><path d="M106 166v20M140 166v20" stroke="#ff9f43" stroke-width="4"/><path d="M96 188h20M130 188h20" ${ol(7)}/>
+ <path d="M176 116l30-12-8 32z" fill="${body}" ${ol()}/>
+ <path d="M80 130Q64 90 80 50L112 50Q102 92 114 120Z" fill="${body}" ${ol()}/>
+ <ellipse cx="128" cy="130" rx="62" ry="46" fill="${body}" ${ol()}/>
+ <path d="M104 122Q142 96 184 118Q172 160 126 160Q108 148 104 122Z" fill="${wing}" ${ol(4.5)}/>
+ <circle cx="96" cy="44" r="27" fill="${body}" ${ol()}/>
+ <path d="M76 56Q44 ${v==='pouch'?118:102} 4 66Z" fill="${pouch}" ${ol()}/>
+ <path d="M78 42L-6 58Q-2 68 80 62Z" fill="#ffb627" ${ol()}/>
+ <circle cx="98" cy="38" r="6" fill="${O}"/><circle cx="100" cy="36" r="2" fill="#fff"/>
+ ${v==='grump'||v==='boss'?`<path d="M86 24L110 32" ${ol(6)}/>`:''}
+ ${v==='boss'?`<path d="M70 22Q96-10 126 18Z" fill="#2e4a7d" ${ol()}/><path d="M72 20Q98 12 124 17" stroke="#fff" stroke-width="5" fill="none"/>${spark(98,6,6,'#ffd166')}`:''}</svg>`;
+}
 const stars=r=>'★'.repeat(RAR[r].s);
-const power=c=>{const n=S.owned[c.id]||0;return n?Math.round(RAR[c.r].p*(1+.15*(n-1))):0};
+const lvl=c=>S.owned[c.id]||0,kf=c=>1+.15*(lvl(c)-1);
+const power=c=>lvl(c)?Math.round(RAR[c.r].p*kf(c)):0;
+const stat=c=>({hp:Math.round(RAR[c.r].hp*kf(c)),atk:Math.round(RAR[c.r].atk*kf(c))});
+const skDesc=([n,t,x])=>({hit:`${x}× damage to one pelican`,all:`${x}× damage to every pelican`,heal:`heals the whole team ${Math.round(x*100)}%`,self:`heals itself ${Math.round(x*100)}%`,shield:'halves damage on the next pelican turn',allheal:`${x}× damage to every pelican and heals the team 20%`})[t];
+const byId=id=>CAPYS.find(c=>c.id===id);
 
-// scene
+// banner scene
 (function(){
- const m=CAPYS.find(c=>c.id==='melon'),{defs,g}=capyG(m);
- $('#scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06222a"/><stop offset="1" stop-color="#0f4a56"/></linearGradient><radialGradient id="pw" cx=".5" cy=".4"><stop offset="0" stop-color="#7fe3ee"/><stop offset="1" stop-color="#1a8a9c"/></radialGradient>${defs}</defs>
- <rect width="1000" height="440" fill="url(#sky)"/>
- <circle cx="880" cy="80" r="46" fill="#fff4d6"/><circle cx="866" cy="70" r="8" fill="#f0e2bd"/><circle cx="894" cy="96" r="6" fill="#f0e2bd"/>
- ${[[120,40],[300,90],[480,30],[640,70],[760,140],[940,190],[60,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff" opacity=".7"/>`).join('')}
- <path d="M0 300Q200 230 420 270T1000 240V440H0Z" fill="#0b3a33"/>
- <g transform="translate(970 230) scale(.8)"><rect x="-4" y="0" width="8" height="120" fill="#3d2a22"/><rect x="-20" y="-40" width="40" height="46" rx="12" fill="#ff7b54"/><rect x="-14" y="-34" width="28" height="34" rx="9" fill="#ffb36b"/><circle cy="-17" r="40" fill="#ff7b54" opacity=".12"/></g>
- <ellipse cx="640" cy="370" rx="330" ry="70" fill="#4d3b33"/><ellipse cx="640" cy="362" rx="300" ry="58" fill="url(#pw)"/>
- <g transform="translate(560 190) scale(1.55)">${g}</g>
- <path d="M340 372Q640 330 940 372Q900 420 640 424Q380 420 340 372Z" fill="#3fbcd0" opacity=".85"/>
- <path d="M440 372q30-10 60 0M700 380q30-10 60 0M560 392q24-8 48 0" stroke="#c9f4ff" stroke-width="4" fill="none" stroke-linecap="round"/>
- ${[[380,370],[500,400],[790,405],[910,360],[350,340],[930,330]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${34-i*2}" ry="20" fill="${i%2?'#5c4a40':'#6b574b'}"/>`).join('')}
- ${[520,640,760].map((x,i)=>`<path class="steam" style="animation-delay:${i*2}s" d="M${x} 300q-20-30 0-60t0-60" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity="0"/>`).join('')}`;
+ const{defs,g}=capyG(byId('melon'));
+ const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="0" cy="0" r="30"/><circle cx="34" cy="-12" r="38"/><circle cx="72" cy="2" r="28"/><rect x="0" y="0" width="72" height="28" rx="14"/></g>`;
+ const bub=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e2f8ff" fill-opacity=".7" stroke="#8fd3ea" stroke-width="4"/><path d="M${x-r*.5} ${y-r*.2}a${r*.55} ${r*.55} 0 0 1 ${r*.4}-${r*.35}" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ $('#scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6f0"/><stop offset="1" stop-color="#d6f3fb"/></linearGradient>${defs}</defs>
+ <rect width="1000" height="440" fill="url(#sky)"/>${cloud(560,70,1)}${cloud(820,130,.8)}${cloud(80,330,.9)}
+ <path d="M0 320Q200 260 420 300Q560 240 700 280Q860 240 1000 280V440H0Z" fill="#cfe3e6" stroke="#9bbcc2" stroke-width="5"/>
+ <g transform="translate(940 60) scale(1.6)">${flower(0,0,'#ffafcc')}</g>
+ <ellipse cx="660" cy="372" rx="340" ry="74" fill="#cbbfb2" ${ol(6)}/><ellipse cx="660" cy="366" rx="300" ry="56" fill="#8fdcf0" ${ol(5)}/>
+ <g transform="translate(560 160) scale(1.3)">${g}</g>
+ <path d="M364 374Q660 330 956 374Q900 422 660 426Q420 422 364 374Z" fill="#8fdcf0" opacity=".9"/>
+ <path d="M364 374Q660 330 956 374" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+ ${[[380,384,30],[470,412,26],[850,414,28],[950,376,30],[350,350,22]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r+8}" ry="${r*.7}" fill="#a59a90" ${ol(5)}/>`).join('')}
+ ${bub(480,120,18)}${bub(900,250,24)}${bub(420,250,12)}
+ ${[520,640,860].map((x,i)=>`<path class="steam" style="animation-delay:${i*2}s" d="M${x} 320q-16-30 0-60t0-60" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity="0"/>`).join('')}`;
 })();
 
-// rates
-$('#rates').innerHTML=ORD.map(k=>`<div class="rate"><b style="color:var(--${k})">${RAR[k].n}</b><div class="bar2"><i style="width:${Math.max(RAR[k].rate,2)}%;background:var(--${k})"></i></div><span>${RAR[k].rate}%</span><div class="minis">${CAPYS.filter(c=>c.r===k).map(c=>S.owned[c.id]?capySVG(c).replace('<svg','<svg aria-hidden="true"'):`<svg viewBox="0 0 10 10" aria-hidden="true"><text x="5" y="7" font-size="5" text-anchor="middle" fill="#5d8f97">?</text></svg>`).join('')}</div></div>`).join('');
-
+$('#rates').innerHTML=ORD.map(k=>`<div class="rate"><b style="color:var(--${k})">${RAR[k].n}</b><div class="bar2"><i style="width:${Math.max(RAR[k].rate,2)}%;background:var(--${k})"></i></div><span>${RAR[k].rate}%</span><div class="minis"></div></div>`).join('');
+let filt='all',B=null;
 function render(){
  $('#yuzu').textContent=S.yuzu.toLocaleString();
  $('#p1').disabled=S.yuzu<100;$('#p10').disabled=S.yuzu<1000;
  $('#pityBar').style.width=(S.pity/PITY*100)+'%';
  $('#pityTxt').textContent=`${PITY-S.pity} more summons until a guaranteed Legendary or Mythic.`;
- const own=CAPYS.filter(c=>S.owned[c.id]);
- $('#cOwned').textContent=`${own.length} / ${CAPYS.length}`;
+ $('#cOwned').textContent=`${CAPYS.filter(c=>S.owned[c.id]).length} / ${CAPYS.length}`;
  $('#cPower').textContent=CAPYS.reduce((t,c)=>t+power(c),0).toLocaleString();
  $('#cPulls').textContent=S.total.toLocaleString();
- const list=CAPYS.filter(c=>filt==='all'||c.r===filt);
- $('#coll').innerHTML=list.map(c=>{const n=S.owned[c.id];return`<button class="cc ${n?'':'no'}" style="--rc:var(--${c.r})" data-id="${c.id}" ${n?'':'aria-label="Not found yet"'}><div class="art">${capySVG(c)}</div>${n?`<span class="x">×${n}</span>`:''}<h3>${n?c.n:'???'}</h3><div class="st">${stars(c.r)} ${RAR[c.r].n}</div></button>`}).join('');
+ $('#coll').innerHTML=CAPYS.filter(c=>filt==='all'||c.r===filt).map(c=>{const n=S.owned[c.id];return`<button class="cc ${n?'':'no'}" style="--rc:var(--${c.r})" data-id="${c.id}" ${n?'':'aria-label="Not found yet"'}><div class="art">${capySVG(c)}</div>${n?`<span class="x">×${n}</span>`:''}<h3>${n?c.n:'???'}</h3><div class="st">${stars(c.r)} ${RAR[c.r].n}</div></button>`}).join('');
  $('#filters').innerHTML=['all',...ORD].map(k=>`<button data-f="${k}" class="${filt===k?'on':''}">${k==='all'?'All':RAR[k].n}</button>`).join('');
- document.querySelectorAll('.minis').forEach((el,i)=>{const k=ORD[i];el.innerHTML=CAPYS.filter(c=>c.r===k).map(c=>S.owned[c.id]?capySVG(c):`<svg viewBox="0 0 40 34" aria-hidden="true"><text x="20" y="23" font-size="16" text-anchor="middle" fill="#5d8f97" font-family="Fredoka">?</text></svg>`).join('')});
+ document.querySelectorAll('.minis').forEach((el,i)=>{el.innerHTML=CAPYS.filter(c=>c.r===ORD[i]).map(c=>S.owned[c.id]?capySVG(c):`<svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="27" font-size="18" text-anchor="middle" fill="#b5a493" font-family="Fredoka">?</text></svg>`).join('')});
+ $('#bStage').textContent=S.stage;$('#bBest').textContent=S.best;
+ if(!B||B.over)renderBattle();
 }
-let filt='all';
 
+// summoning
 function rollR(){let x=Math.random()*100;for(const k of ORD){if((x-=RAR[k].rate)<0)return k}return'C'}
 function pullOnce(){S.pity++;S.total++;let r=rollR();if(S.pity>=PITY&&r!=='L'&&r!=='M')r=Math.random()<.2?'M':'L';if(r==='L'||r==='M')S.pity=0;return r}
 let lastN=1;
 function doPull(n){
  const cost=n===10?1000:100;
- if(S.yuzu<cost){$('#msg').textContent='Not enough yuzu. Tap +1,000 at the top to soak up some more.';return}
+ if(S.yuzu<cost){$('#msg').textContent='Not enough yuzu. Win a battle or tap +1,000 at the top.';return}
  $('#msg').textContent='';S.yuzu-=cost;lastN=n;
  const rs=[];for(let i=0;i<n;i++)rs.push(pullOnce());
  if(n===10&&rs.every(r=>r==='C'))rs[9]='R';
  const res=rs.map(r=>{const p=CAPYS.filter(c=>c.r===r),c=p[Math.floor(Math.random()*p.length)],isNew=!S.owned[c.id];S.owned[c.id]=(S.owned[c.id]||0)+1;return{c,isNew}});
+ if(S.team.length<3)for(const{c}of res)if(S.team.length<3&&!S.team.includes(c.id))S.team.push(c.id);
  save();render();reveal(res);
 }
-let timers=[];
-const ov=$('#ov');
+let timers=[];const ov=$('#ov');
 function closeOv(){timers.forEach(clearTimeout);timers=[];ov.className='ov';ov.innerHTML=''}
 function reveal(res){
  closeOv();
- const best=res.reduce((m,x)=>Math.max(m,ORD.indexOf(x.c.r)),0),bk=ORD[best];
+ const bk=ORD[res.reduce((m,x)=>Math.max(m,ORD.indexOf(x.c.r)),0)];
  ov.className='ov on glow'+(bk==='M'?' myth':'');ov.style.setProperty('--rc',`var(--${bk})`);
  ov.innerHTML=`<div class="spring"><div class="pool"></div><div class="ripple"></div><div class="drop"></div></div><div class="ovt">${bk==='M'?'The spring is shimmering…':bk==='L'?'Something golden stirs…':'Plop! Something is coming…'}</div><p class="note">Tap to skip</p>`;
- let shown=false;
- const show=()=>{if(shown)return;shown=true;timers.forEach(clearTimeout);timers=[];cards(res)};
+ let shown=false;const show=()=>{if(shown)return;shown=true;timers.forEach(clearTimeout);timers=[];cards(res)};
  ov.onclick=show;timers.push(setTimeout(show,1900));
 }
 function cards(res){
  ov.className='ov on';ov.onclick=null;
  ov.innerHTML=`<div class="cards ${res.length===1?'one':''}">${res.map((x,i)=>`<div class="card r-${x.c.r}" style="--rc:var(--${x.c.r})" data-i="${i}" role="button" tabindex="0" aria-label="Flip card"><div class="inner"><div class="back"><i></i></div><div class="face">${x.isNew?'<span class="new">NEW</span>':''}${capySVG(x.c)}<h3>${x.c.n}</h3><div class="st">${stars(x.c.r)}</div></div></div></div>`).join('')}</div><div class="acts" id="acts"><button class="go" id="again">Summon ×${lastN} again</button><button id="done">Done</button></div>`;
  const els=[...ov.querySelectorAll('.card')];
- const flip=el=>{if(el.classList.contains('open'))return;el.classList.add('open');el.setAttribute('aria-label',res[el.dataset.i].c.n);const r=res[el.dataset.i].c.r;if(r==='L'||r==='M')confetti(r);if(els.every(e=>e.classList.contains('open')))$('#acts').classList.add('on')};
+ const flip=el=>{if(el.classList.contains('open'))return;el.classList.add('open');const c=res[el.dataset.i].c;el.setAttribute('aria-label',c.n);if(c.r==='L'||c.r==='M')confetti(c.r);if(els.every(e=>e.classList.contains('open')))$('#acts').classList.add('on')};
  els.forEach((el,i)=>{el.onclick=()=>flip(el);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(el)}};timers.push(setTimeout(()=>flip(el),350+i*260))});
- $('#done').onclick=closeOv;
- $('#again').onclick=()=>doPull(lastN);
- $('#again').disabled=S.yuzu<(lastN===10?1000:100);
+ $('#done').onclick=closeOv;$('#again').onclick=()=>doPull(lastN);$('#again').disabled=S.yuzu<(lastN===10?1000:100);
 }
 function confetti(r){
- const cols=r==='M'?['#ff5c8a','#ffc23d','#7cf29c','#4fb0ff','#c084ff']:['#ffc23d','#ffe08a','#fff'];
+ const cols=r==='M'?['#ff4f7b','#ffc23d','#7cf29c','#4fb0ff','#c084ff']:['#ffc23d','#ffe08a','#fff'];
  for(let i=0;i<60;i++){const d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%cols.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
 }
 function detail(c){
- const n=S.owned[c.id];
- ov.className='ov on';ov.style.setProperty('--rc',`var(--${c.r})`);
- ov.innerHTML=`<div class="dlg" role="dialog" aria-label="${c.n}">${capySVG(c)}<h2>${c.n}</h2><div class="st" style="color:var(--${c.r})">${stars(c.r)} ${RAR[c.r].n}</div><p>${c.d}</p><dl><div><dt>Copies</dt><dd>${n}</dd></div><div><dt>Level</dt><dd>${n}</dd></div><div><dt>Power</dt><dd>${power(c).toLocaleString()}</dd></div></dl><p class="note">Each extra copy levels this capy up and adds 15% power.</p><button class="go" id="done" style="background:var(--yuzu);color:#3a1f00;font-weight:800;margin-top:10px">Close</button></div>`;
+ const n=S.owned[c.id],s=stat(c);ov.className='ov on';ov.style.setProperty('--rc',`var(--${c.r})`);
+ ov.innerHTML=`<div class="dlg" role="dialog" aria-label="${c.n}">${capySVG(c)}<h2>${c.n}</h2><div class="st" style="--rc:var(--${c.r})">${stars(c.r)} ${RAR[c.r].n}</div><p>${c.d}</p><dl><div><dt>Level</dt><dd>${n}</dd></div><div><dt>HP</dt><dd>${s.hp}</dd></div><div><dt>Attack</dt><dd>${s.atk}</dd></div><div><dt>Power</dt><dd>${power(c).toLocaleString()}</dd></div></dl><div class="skill"><b>Skill: ${c.sk[0]}</b><br>${skDesc(c.sk)}</div><p class="note">Each extra copy levels this capy up and adds 15% to its stats.</p><button class="go" id="done" style="margin-top:10px">Close</button></div>`;
  ov.onclick=e=>{if(e.target===ov)closeOv()};$('#done').onclick=closeOv;
 }
+
+// battle
+const rnd=x=>Math.max(1,Math.round(x*(.9+Math.random()*.2)));
+function foesFor(n){
+ const m=1+.2*(n-1),mk=t=>({t,n:FOES[t].n,max:Math.round(FOES[t].hp*m),hp:Math.round(FOES[t].hp*m),atk:Math.round(FOES[t].atk*m),moves:0});
+ if(n%5===0)return[mk('peli'),mk('boss'),mk('peli')];
+ const pool=['peli',...(n>=2?['grump']:[]),...(n>=3?['pouch']:[])],k=Math.min(3,1+Math.floor((n+1)/3));
+ return Array.from({length:k},(_,i)=>mk(i===0&&n>1?pool[pool.length-1]:pool[(n*7+i*3)%pool.length]));
+}
+const team=()=>S.team.filter(id=>S.owned[id]).map(byId);
+function startBattle(){
+ const t=team();if(!t.length)return;
+ B={stage:S.stage,team:t.map(c=>{const s=stat(c);return{c,max:s.hp,hp:s.hp,atk:s.atk,cd:0}}),foes:foesFor(S.stage),i:0,tgt:0,shield:false,busy:false,round:1,log:`Round 1. ${t[0].n} goes first.`};
+ renderBattle();
+}
+const alive=a=>a.filter(u=>u.hp>0);
+function unitHTML(u,k,foe,act,tgt){
+ return`<div class="unit ${foe?'foe':'cap'} ${act?'act':''} ${tgt?'tgt':''} ${u.hp<=0?'dead':''}" data-k="${k}" ${foe&&k?`role="button" tabindex="0" aria-label="Target ${u.n}"`:''}><div class="hpb"><i style="width:${Math.max(0,u.hp/u.max*100)}%"></i></div>${foe?peliSVG(u.t):capySVG(u.c)}<b>${foe?u.n:u.c.n}</b><small>${Math.max(0,u.hp)} / ${u.max}</small></div>`;
+}
+function renderBattle(){
+ const ar=$('#arena'),bp=$('#bpanel');
+ if(!B){
+  const t=team(),fs=foesFor(S.stage),owned=CAPYS.filter(c=>S.owned[c.id]);
+  ar.innerHTML=`<div class="side">${t.map(c=>{const s=stat(c);return unitHTML({c,hp:s.hp,max:s.hp},'',false)}).join('')||'<p class="empty f">Pick your team below</p>'}</div><div class="vs">VS</div><div class="side">${fs.map(f=>unitHTML(f,'',true)).join('')}</div>`;
+  bp.innerHTML=owned.length?`<h2>Stage ${S.stage}${S.stage%5===0?': boss fight!':''}</h2><p class="note">Choose up to 3 capybaras, then start. Each round, every capy gets one move: a normal attack, or its skill when it is ready. Then the pelicans strike back.</p><div class="pick">${owned.map(c=>{const on=S.team.includes(c.id);return`<button data-tm="${c.id}" class="${on?'in':''}" aria-pressed="${on}">${capySVG(c)}${c.n}<br><small>Lv ${lvl(c)} · ${on?'In team':'Tap to add'}</small></button>`}).join('')}</div><div class="btns"><button class="atk" id="start" ${t.length?'':'disabled'}>Start battle<small>Team of ${t.length}</small></button></div>`
+  :`<div class="empty"><h2>No capybaras yet</h2><p class="note">Summon a few capybaras first, then come back to fight the pelicans.</p><p><a class="go" href="#summon" style="display:inline-block;padding:10px 18px;border:var(--ol);border-radius:16px;color:var(--ink);font-weight:800;text-decoration:none">Go to Summon</a></p></div>`;
+  return;
+ }
+ if(B.tgt<0||B.tgt>=B.foes.length||B.foes[B.tgt].hp<=0)B.tgt=B.foes.findIndex(f=>f.hp>0);
+ ar.innerHTML=`${B.shield?'<span class="shieldb">Shield up</span>':''}<div class="side">${B.team.map((u,i)=>unitHTML(u,'c'+i,false,!B.over&&i===B.i)).join('')}</div><div class="vs">VS</div><div class="side">${B.foes.map((f,i)=>unitHTML(f,'f'+i,true,false,!B.over&&i===B.tgt)).join('')}</div>`;
+ if(B.over){
+  bp.innerHTML=B.win?`<h2>Victory! +${B.reward} yuzu</h2><p class="note">The pelicans flew off in a huff. Stage ${B.stage} cleared.</p><div class="btns"><button class="atk" id="next">Next stage<small>Stage ${S.stage}</small></button><button id="back">Change team</button></div>`
+  :`<h2>The pelicans won this time</h2><p class="note">Try again, swap in stronger capys, or summon more copies to level them up.</p><div class="btns"><button class="atk" id="retry">Try again<small>Stage ${S.stage}</small></button><button id="back">Change team</button></div>`;
+  return;
+ }
+ if(B.i<0){bp.innerHTML=`<h2>Pelicans' turn</h2><p class="note">Round ${B.round}. Brace yourselves…</p><div class="btns"><button class="atk" disabled>Attack<small>Wait for your turn</small></button><button class="sk" disabled>Skill<small>Wait for your turn</small></button></div><div class="log" aria-live="polite">${B.log}</div>`;return}
+ const u=B.team[B.i],sk=u.c.sk;
+ bp.innerHTML=`<h2>${u.c.n}'s turn</h2><p class="note">Round ${B.round}. Tap a pelican to choose who to hit.</p><div class="btns"><button class="atk" data-act="atk" ${B.busy?'disabled':''}>Attack<small>About ${u.atk} damage to the target</small></button><button class="sk" data-act="sk" ${B.busy||u.cd>0?'disabled':''}>${sk[0]}<small>${u.cd>0?`Ready in ${u.cd} round${u.cd>1?'s':''}`:skDesc(sk)}</small></button></div><div class="log" aria-live="polite">${B.log}</div>`;
+}
+function fx(k,cls,txt){
+ const el=document.querySelector(`#arena [data-k="${k}"]`);if(!el)return;
+ el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);
+ if(txt){const p=document.createElement('span');p.className='pop';p.textContent=txt;if(txt[0]==='+')p.style.color='#7ee08a';el.appendChild(p);setTimeout(()=>p.remove(),900)}
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function act(kind){
+ if(!B||B.busy||B.over)return;
+ const u=B.team[B.i],ci='c'+B.i,f=B.foes[B.tgt],hits=[],heals=[];B.busy=true;
+ if(kind==='atk'){const d=rnd(u.atk);f.hp-=d;hits.push([B.tgt,d]);B.log=`${u.c.n} bonks ${f.n} for ${d}.`}
+ else{const[n,t,x]=u.c.sk;u.cd=3;
+  if(t==='hit'){const d=rnd(u.atk*x);f.hp-=d;hits.push([B.tgt,d])}
+  if(t==='all'||t==='allheal')B.foes.forEach((g,i)=>{if(g.hp>0){const d=rnd(u.atk*x);g.hp-=d;hits.push([i,d])}});
+  if(t==='heal'||t==='allheal')B.team.forEach((m,i)=>{if(m.hp>0){const h=Math.round(m.max*(t==='heal'?x:.2));m.hp=Math.min(m.max,m.hp+h);heals.push([i,h])}});
+  if(t==='self'){const h=Math.round(u.max*x);u.hp=Math.min(u.max,u.hp+h);heals.push([B.i,h])}
+  if(t==='shield')B.shield=true;
+  B.log=`${u.c.n} uses ${n}!${t==='shield'?' The team is shielded.':''}`;}
+ renderBattle();fx(ci,'lunge');
+ await wait(220);hits.forEach(([i,d])=>fx('f'+i,'hit','-'+d));heals.forEach(([i,h])=>fx('c'+i,'heal','+'+h));
+ await wait(650);
+ if(!alive(B.foes).length)return end(true);
+ const nx=B.team.findIndex((m,i)=>i>B.i&&m.hp>0);
+ if(nx>=0){B.i=nx;B.busy=false;B.log+=` ${B.team[nx].c.n} is up.`;renderBattle();return}
+ B.i=-1;await foeTurn();
+}
+async function foeTurn(){
+ for(let i=0;i<B.foes.length;i++){
+  const f=B.foes[i];if(f.hp<=0)continue;const live=alive(B.team);if(!live.length)break;
+  f.moves++;const sp=FOES[f.t].sp,mult=B.shield?.5:1;
+  if(sp==='gust'&&f.moves%3===0){const hits=[];B.team.forEach((m,j)=>{if(m.hp>0){const d=rnd(f.atk*.7*mult);m.hp-=d;hits.push([j,d])}});B.log=`${f.n} uses Wing Gust on the whole team!`;renderBattle();fx('f'+i,'lunge');await wait(220);hits.forEach(([j,d])=>fx('c'+j,'hit','-'+d))}
+  else{const m=live[Math.floor(Math.random()*live.length)],j=B.team.indexOf(m),gulp=sp==='gulp'&&f.moves%2===0,d=rnd(f.atk*(gulp?1.7:1)*mult);m.hp-=d;B.log=gulp?`${f.n} tries to gulp ${m.c.n}! ${d} damage.`:`${f.n} pecks ${m.c.n} for ${d}.`;renderBattle();fx('f'+i,'lunge');await wait(220);fx('c'+j,'hit','-'+d)}
+  await wait(700);
+ }
+ if(!alive(B.team).length)return end(false);
+ B.shield=false;B.round++;B.team.forEach(m=>m.cd=Math.max(0,m.cd-1));
+ B.i=B.team.findIndex(m=>m.hp>0);B.busy=false;B.log=`Round ${B.round}. Your move.`;renderBattle();
+}
+function end(win){
+ B.over=true;B.win=win;B.busy=false;
+ if(win){B.reward=(100+50*B.stage)*(B.stage%5===0?2:1);S.yuzu+=B.reward;S.best=Math.max(S.best,B.stage);S.stage++;save();if(B.stage%5===0)confetti('L')}
+ render();
+}
+$('#arena').onclick=e=>{const el=e.target.closest('.foe[data-k]');if(!el||!B||B.over||!el.dataset.k)return;const i=+el.dataset.k.slice(1);if(B.foes[i].hp>0){B.tgt=i;renderBattle()}};
+$('#arena').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('.foe[data-k]');if(el){e.preventDefault();el.click()}}};
+$('#bpanel').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tm){const id=b.dataset.tm,i=S.team.indexOf(id);if(i>=0)S.team.splice(i,1);else{if(S.team.length>=3)S.team.shift();S.team.push(id)}save();renderBattle();return}
+ if(b.dataset.act)return act(b.dataset.act);
+ if(b.id==='start'||b.id==='next'||b.id==='retry')return startBattle();
+ if(b.id==='back'){B=null;renderBattle()}
+};
 $('#p1').onclick=()=>doPull(1);$('#p10').onclick=()=>doPull(10);
 $('#soak').onclick=()=>{S.yuzu+=1000;save();render();$('#msg').textContent='Ahh, a nice soak. +1,000 yuzu.'};
 $('#filters').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;render()}};
-$('#coll').onclick=e=>{const b=e.target.closest('.cc');if(b&&!b.classList.contains('no'))detail(CAPYS.find(c=>c.id===b.dataset.id))};
+$('#coll').onclick=e=>{const b=e.target.closest('.cc');if(b&&!b.classList.contains('no'))detail(byId(b.dataset.id))};
 let armed=false;
-$('#reset').onclick=()=>{if(!armed){armed=true;$('#reset').textContent='Tap again to erase everything';setTimeout(()=>{armed=false;$('#reset').textContent='Reset my save'},4000);return}S={yuzu:3000,owned:{},pity:0,total:0};save();armed=false;$('#reset').textContent='Reset my save';render()};
+$('#reset').onclick=()=>{if(!armed){armed=true;$('#reset').textContent='Tap again to erase everything';setTimeout(()=>{armed=false;$('#reset').textContent='Reset my save'},4000);return}S={yuzu:3000,owned:{},pity:0,total:0,team:[],stage:1,best:0};B=null;save();armed=false;$('#reset').textContent='Reset my save';render()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeOv()});
-function route(){const v=location.hash==='#collection'?'collection':'summon';['summon','collection'].forEach(k=>{$('#v-'+k).classList.toggle('on',k===v);$('#t-'+k).classList.toggle('on',k===v)})}
+const VIEWS=['summon','collection','battle'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'summon';VIEWS.forEach(k=>{$('#v-'+k).classList.toggle('on',k===v);$('#t-'+k).classList.toggle('on',k===v)})}
 addEventListener('hashchange',route);route();render();
 }
 </script>
