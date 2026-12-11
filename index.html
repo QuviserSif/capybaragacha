@@ -644,6 +644,45 @@ button.chip.ready{background:#f6d9a8}
 .btns .atk,.result .atk{background:var(--red);color:var(--paper)}.btns .atk small{color:#fbe3dc}
 .prep .btns button{border-radius:10px}
 @media(max-width:760px){.logo .lt{display:none}.route{width:100%}.mailbag{position:static;order:3;width:100%}.hubui .pcard{right:auto;max-width:calc(100% - 20px)}}
+.sumv,.shopv{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+.sumv .banner,.shopv .banner{aspect-ratio:auto;height:clamp(400px,58vh,560px);border-radius:16px;box-shadow:0 5px 0 var(--ink);background:linear-gradient(#a8d5cf,#e6ead6 70%)}
+.has3d .sumv .banner,.has3d .shopv .banner{background:linear-gradient(#a8d5cf,#e6ead6 70%)}
+.disp{position:relative;background:var(--paper);border:var(--ol);border-radius:12px;box-shadow:0 5px 0 var(--ink);padding:18px 18px 16px;outline:1.5px dashed #cdbd9c;outline-offset:-8px}
+.disp small.k{display:block;font:800 11px Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.disp h1{font-size:clamp(26px,3vw,34px);margin:2px 0 12px}
+.stampc{display:flex;gap:14px;align-items:center;margin:4px 0 6px}
+.stampw{filter:drop-shadow(0 0 1.5px var(--ink)) drop-shadow(0 3px 0 var(--ink));transform:rotate(-3deg);flex:none}
+.stamp2{width:118px;height:148px;padding:9px;background:var(--paper);-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 4.6px,#0000 96%,#000) -6px -6px/12px 12px round;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 4.6px,#0000 96%,#000) -6px -6px/12px 12px round}
+.stamp2 img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.stampc b{display:block;font:800 22px var(--serif);line-height:1.1}
+.stampc .st{display:block;margin:2px 0}
+.stampc small{display:inline-block;background:var(--red);color:var(--paper);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:1px 8px;border-radius:3px;border:2px solid var(--ink)}
+.disp .pulls{margin-top:12px}
+.dfoot{display:flex;gap:14px;justify-content:center;margin-top:4px}
+.rlink{background:none;border:0;box-shadow:none;min-height:36px;padding:4px;color:var(--teal);font-weight:800;text-decoration:underline;font-size:14px}
+#shopList{display:grid;gap:10px}
+.sitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper2);border:2px solid var(--ink);border-radius:10px;padding:8px 10px}
+.si{width:46px;height:46px;border-radius:8px;border:2px solid var(--ink);background:var(--paper);display:grid;place-items:center;flex:none}
+.si svg{width:32px;height:32px}
+.sitem b{display:block;font:800 17px var(--serif);line-height:1.1}
+.sitem small{display:block;color:var(--mute);font-size:13px;line-height:1.25}
+.sitem small.own{color:var(--teal);font-weight:800;font-size:12px;margin-top:2px}
+.sitem button{min-height:42px;padding:6px 12px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.lo h2{margin-bottom:2px}.lo>p{color:var(--mute);margin:0 0 10px}
+.lh{font-size:17px;margin:12px 0 6px;text-align:left}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.slot{position:relative;padding:6px;border-radius:10px;background:var(--paper);display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15}
+.slot img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 18%;border-radius:6px;border:2px solid var(--ink);margin-bottom:6px}
+.slot b{font:800 15px var(--serif)}.slot small{color:var(--mute);font-size:12px}
+.slot.empty{border:2.5px dashed #b5a48a;justify-content:center;min-height:150px;color:#9a8a70}
+.slot.empty span{font:800 34px var(--serif)}
+.sups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sup{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 8px;border-radius:10px;background:var(--paper);line-height:1.15}
+.sup b{display:block;font:800 14px var(--serif)}.sup small{color:var(--mute);font-size:11px;font-weight:700}
+.sup.on{background:var(--tealL);outline:3px solid var(--teal);outline-offset:-1px}
+.sup .si{width:38px;height:38px}.sup .si svg{width:26px;height:26px}
+.lo .pk{max-height:34vh}
+@media(max-width:760px){.sumv,.shopv{grid-template-columns:minmax(0,1fr)}.sumv .banner,.shopv .banner{height:300px}.stamp2{width:92px;height:116px}.sups,.slots{grid-template-columns:minmax(0,1fr)}.slot{flex-direction:row;gap:10px;text-align:left}.slot img{width:84px;margin:0}.slot.empty{min-height:60px;flex-direction:row;gap:10px}}
 </style>
 </head>
 <body>
@@ -657,16 +696,22 @@ button.chip.ready{background:#f6d9a8}
 <main class="wrap">
   <section class="view" id="v-home"><div class="hub" id="hub"><div class="hub3d" id="hub3d"></div><div class="hubui" id="hubui"></div></div></section>
   <section class="view" id="v-summon">
-    <div class="banner"><svg id="scene" viewBox="0 0 1000 440" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
-      <div class="btext"><span class="tag">River Dispatch</span><h1 class="outline">The Watermelon Capy is on the mail boat</h1><p>Half of all Mythic summons are the Watermelon Capy.</p></div>
-    </div>
-    <div class="grid2">
-      <div class="panel">
+    <div class="sumv">
+      <div class="banner" id="sumStage"><svg id="scene" viewBox="0 0 1000 440" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg></div>
+      <div class="disp">
+        <small class="k">River Dispatch</small><h1>The mail boat is in</h1>
+        <div class="stampc"><div class="stampw"><div class="stamp2"><img src="splash/melon.webp" alt="Watermelon Capy"></div></div><div><b>Watermelon Capy</b><span class="st" style="--rc:var(--M)">★★★★★ Mythic</span><small>Featured courier</small></div></div>
+        <p class="note">Half of all Mythic summons are the Watermelon Capy.</p>
         <div class="pulls">
           <button class="pull" data-do="pull" data-a="1">Summon ×1<small><span class="tk"></span> 1 ticket</small></button>
           <button class="pull ten" data-do="pull" data-a="10">Summon ×10<small><span class="tk"></span> 10 tickets</small></button>
         </div>
         <div class="msg" id="msg"></div>
+        <div class="dfoot"><button class="rlink" data-do="rates">Rates</button><a class="rlink" href="#shop">Buy tickets</a></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
         <h2 style="font-size:18px">Lucky meter</h2>
         <div class="meter"><b id="pityBar"></b></div>
         <p class="note" id="pityTxt"></p>
@@ -674,7 +719,13 @@ button.chip.ready{background:#f6d9a8}
         <h2 style="font-size:18px;margin-top:16px">Recent summons</h2>
         <div class="hist" id="hist"></div>
       </div>
-      <div class="panel"><h2>Summon rates</h2><div id="rates"></div></div>
+      <div class="panel" id="ratesP"><h2>Summon rates</h2><div id="rates"></div></div>
+    </div>
+  </section>
+  <section class="view" id="v-shop">
+    <div class="shopv">
+      <div class="banner" id="shopStage"></div>
+      <div class="disp"><small class="k">Reedside Supply</small><h1>Shop</h1><p class="note">Old Barnaby sells tickets and supplies for the river routes. Supplies are packed in your Loadout.</p><div id="shopList"></div><div class="msg" id="shopMsg"></div></div>
     </div>
   </section>
   <section class="view" id="v-capys">
@@ -1136,20 +1187,39 @@ function remount(){
  if(!HAS3D||ov.classList.contains('on'))return;
  if(B&&G.battle&&$('#bt').classList.contains('on')){mount($('#btStage'),G.battle);return}
  const v=location.hash.slice(1)||'home';
- if(v==='summon'){G.banner=G.banner||bannerView();mount($('.banner'),G.banner)}
+ if(v==='summon'){G.banner=G.banner||bannerView();mount($('#sumStage'),G.banner)}
+ else if(v==='shop'){G.shop=G.shop||shopView();mount($('#shopStage'),G.shop)}
  else if(v==='home'||!VIEWS.includes(v)){const key=S.team.join();if(!G.hub||G.hubKey!==key){if(G.hub)freeScene(G.hub.s);G.hub=hubView();G.hubKey=key}mount($('#hub3d'),G.hub)}
  else G.view=null;
 }
+function env3(par,s){const g=new THREE.Group();g.scale.setScalar(s||1);par.add(g);P(g,G.BOX,'#fbf5e7',[0,0,0],[.9,.6,.05],0,{w:.03});P(g,G.BOX,'#efe2c4',[0,.02,.03],[.4,.4,.02],[0,0,Math.PI/4],{w:.02});P(g,G.SPH,'#c8453a',[0,-.02,.06],[.09,.09,.04],0,{w:.02});return g}
+function bigMailbox(par,x,z,sc){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(sc||1);par.add(g);
+ [[-.8,-.6],[.8,-.6],[-.8,.6],[.8,.6]].forEach(([a,b])=>P(g,G.CYL,'#2d2620',[a,.25,b],[.14,.5,.14],0,{w:.03}));
+ P(g,G.BOX,'#2e7d78',[0,1.75,0],[2.4,2.6,1.9],0,{w:.06});
+ P(g,G.CYL,'#2e7d78',[0,3.05,0],[1.2,1.9,1.2],[Math.PI/2,0,0],{w:.06});
+ P(g,G.BOX,'#1d5753',[0,.5,0],[2.5,.16,2],0,{w:.04});P(g,G.BOX,'#d9a441',[0,3.0,0],[2.46,.1,1.96],0,{w:.03});
+ P(g,G.BOX,'#2d2620',[0,2.4,.96],[1.3,.16,.06],0,nol);P(g,G.BOX,'#d9a441',[0,2.58,.97],[1.5,.08,.06],0,{w:.02});
+ const pl=textPlane('DISPATCH',1.6,.42,'#fbf5e7','#2d2620');pl.position.set(0,1.5,.96);g.add(pl);
+ P(g,G.SPH,'#d9a441',[.9,1.1,.97],[.09,.09,.05],0,{w:.02});
+ P(g,G.CYL,'#2d2620',[.9,4.3,0],[.09,1.0,.09],0,{w:.03});P(g,G.BOX,'#2d2620',[.55,4.75,0],[.8,.09,.09],0,{w:.03});
+ const bell=new THREE.Group();bell.position.set(.2,4.72,0);g.add(bell);P(bell,G.SPH,'#d9a441',[0,-.42,0],[.36,.4,.36]);P(bell,G.CYL,'#d9a441',[0,-.62,0],[.44,.12,.44],0,{w:.04});P(bell,G.SPH,'#c8453a',[0,-.8,0],.1,0,{w:.03});
+ g.userData.bell=bell;g.userData.slot=V3(0,2.4,1.1);return g}
 function bannerView(){
- const s=sceneBase(),cam=new THREE.PerspectiveCamera(32,2,.1,100),grp=new THREE.Group();s.add(grp);
- grp.add(poolGroup(2.4,'#8fdcf0'));
- const capy=buildCapy(byId('melon'));capy.position.set(-.2,-.5,0);grp.add(capy);
- const steam=[];for(let i=0;i<7;i++){const p=P(grp,G.SPH,'#ffffff',[0,0,0],.25,0,{ol:false,m:{transparent:true,opacity:0,depthWrite:false}});p.userData.o=i/7;steam.push(p)}
- [[-1.8,1.9,.8],[2.1,2.5,-.6],[1.6,1.2,1.5]].forEach(([x,y,z])=>{const b=P(grp,G.SPH,'#d9f4ff',[x,y,z],.18,0,{ol:false,m:{transparent:true,opacity:.6,depthWrite:false}});steam.push(Object.assign(b,{bub:1}))});
+ const s=sceneBase(),cam=new THREE.PerspectiveCamera(32,1.4,.1,200),grp=new THREE.Group();s.add(grp);
+ s.add(new THREE.HemisphereLight(0xfff4dc,0x6b8a7a,.05));
+ P(grp,G.BOX,'#3f908a',[0,-.5,0],[120,.2,80],0,nol);dock(grp,-7,7,-4,3.4,-.1);
+ const mb=bigMailbox(grp,-.6,-1,1);crates(grp,-4.6,-2);mailbox(grp,4.6,-2.6,.9);lamp(grp,-6.4,2.6,2.6,false);
+ [[-10,-14,4,3,2.6,1,1.6],[9,-15,3.6,3,2.4,2,1.8]].forEach(([x,z,w,d,h,ci,b],i)=>house(grp,x,z,w,d,h,TW.wall[ci],i?TW.roofT:TW.roofR,b));
+ P(grp,G.BOX,'#9ab877',[0,-.2,-26],[120,1,16],0,{w:.1});
+ const capy=buildCapy(byId('melon'));capy.position.set(2.7,0,.8);capy.rotation.y=-.6;grp.add(capy);
+ const envs=[0,1,2].map(i=>{const e=env3(grp,.9);e.userData.o=i/3;return e});
+ let ringT=-9;
  return{s,cam,
-  resize(a){if(a>1.3){grp.position.set(3.1,0,0);cam.position.set(1.4,3.6,10);cam.lookAt(-.2,1.4,0)}else{grp.position.set(0,0,0);cam.position.set(0,4.4,11.5);cam.lookAt(0,3.6,0)}},
-  update(t){capy.position.y=-.5+Math.sin(t*1.6)*.05;capy.rotation.y=-.35+Math.sin(t*.5)*.2;
-   steam.forEach((p,i)=>{if(p.bub){p.position.y+=Math.sin(t*2+i)*.002;return}const k=(t*.25+p.userData.o)%1;p.position.set(Math.sin(i*2.1)*1.4+Math.sin(t+i)*.2,.6+k*3,Math.cos(i*1.7)*1.1);p.scale.setScalar(.2+k*.4);p.children[0].material.opacity=Math.sin(k*Math.PI)*.3})}};
+  resize(a){if(a>1.3){cam.position.set(1.2,3.8,13.5);cam.lookAt(.3,2.5,0)}else{cam.position.set(0,4.2,15);cam.lookAt(0,2.6,0)}},
+  ring(){ringT=G.t;sfx('bell')},
+  update(t){const k=t-ringT,b=mb.userData.bell;b.rotation.z=k<1.6?Math.sin(k*18)*.5*(1-k/1.6):Math.sin(t*1.3)*.04;
+   capy.position.y=Math.abs(Math.sin(t*2.2))*.05;const A=capy.userData.arms;A[1].rotation.z=.25+Math.max(0,Math.sin(t*1.1))*2.4;
+   envs.forEach((e,i)=>{const q=(t*.22+e.userData.o)%1,sp=mb.userData.slot;e.position.set(-.6+sp.x-q*6,sp.y+Math.sin(q*Math.PI)*3.2,-1+sp.z+q*1.5);e.rotation.set(Math.sin(t*3+i)*.5,t*2+i,Math.sin(t*2+i)*.4);e.scale.setScalar(.9*Math.min(1,q*8)*(q>.9?(1-q)*10:1))})}};
 }
 function turnView(c){
  const s=sceneBase(),cam=new THREE.PerspectiveCamera(30,1.6,.1,100),g=buildCapy(c);s.add(g);
@@ -1160,23 +1230,24 @@ function turnView(c){
   click(){vel=-vel}};
 }
 function revealView(best,bk,done){
- const s=sceneBase(),cam=new THREE.PerspectiveCamera(36,1.4,.1,100);s.background=col('#1f4a5c');
- const rc=RC[bk],pool=poolGroup(2.2,'#7fd4ec');s.add(pool);const wmat=pool.userData.water.children[0].material,w0=col('#7fd4ec'),wc=col(rc);
- const yz=P(s,G.SPH,'#ffa62b',[0,8,0],.38);P(yz,G.SPH,'#6cc36b',[.25,1.05,0],[.45,.14,.25],[0,0,.5],{w:.08});
- const ring=P(s,G.TOR,'#ffffff',[0,.42,0],.5,[Math.PI/2,0,0],{ol:false,m:{transparent:true,opacity:0}});
- const beam=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.6,12,32,1,true),new THREE.MeshBasicMaterial({color:col(rc),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));beam.position.y=6;s.add(beam);
- const light=new THREE.PointLight(col(rc),0,14);light.position.set(0,2.5,2);s.add(light);
- const capy=buildCapy(best.c);capy.position.y=-3;s.add(capy);
+ const s=sceneBase(),cam=new THREE.PerspectiveCamera(36,1.4,.1,100);s.background=col('#1d3f3c');
+ const rc=RC[bk];P(s,G.BOX,'#2a5b57',[0,-.5,0],[60,.2,40],0,nol);dock(s,-5,5,-4,3,-.1);
+ const mb=bigMailbox(s,0,-3,.75);const pad=P(s,G.DISC,'#efe2c4',[0,.08,.6],[2,.08,2],0,{w:.06});const wmat=pad.children[0].material,w0=col('#efe2c4'),wc=col(rc);
+ const yz=env3(s,1.1);yz.position.set(0,2,-2);
+ const ring=P(s,G.TOR,'#ffffff',[0,.2,.6],.5,[Math.PI/2,0,0],{ol:false,m:{transparent:true,opacity:0}});
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.6,12,32,1,true),new THREE.MeshBasicMaterial({color:col(rc),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));beam.position.set(0,6,.6);s.add(beam);
+ const light=new THREE.PointLight(col(rc),0,14);light.position.set(0,2.5,2.6);s.add(light);
+ const capy=buildCapy(best.c);capy.position.set(0,-3,.6);s.add(capy);
  const sp=[];if(bk==='L'||bk==='M')for(let i=0;i<26;i++)sp.push(P(s,G.SPH,i%2?'#ffd23f':'#ffffff',[0,0,0],.07,0,{ol:false,m:{emissive:col('#ffffff'),emissiveIntensity:.8}}));
- let t0=null,fired=false,hue=0;
- const V={s,cam,resize(a){cam.position.set(0,a<1?4.2:3.4,a<1?11:9);cam.lookAt(0,1.5,0)},skip(){if(t0!==null)t0=Math.min(t0,G.t-2.6)},
-  update(t){if(t0===null)t0=t;const k=t-t0;
-   if(k<.7){const p=k/.7;yz.position.y=8-7.6*p*p;yz.rotation.z=k*6}else yz.visible=false;
-   if(k>=.7&&k<1.4){const p=(k-.7)/.7;ring.scale.setScalar(.5+p*3.2);ring.children[0].material.opacity=1-p}else ring.children[0].material.opacity=0;
-   const g=Math.min(1,Math.max(0,(k-.7)/.7));wmat.color.copy(w0).lerp(wc,g);wmat.emissive=wc.clone().multiplyScalar(g*.35);light.intensity=g*.45;beam.material.opacity=g*.16;beam.scale.set(1,.2+g*.8,1);
+ let t0=null,fired=false,hue=0;sfx('bell');
+ const V={s,cam,resize(a){cam.position.set(0,a<1?4.2:3.4,a<1?12:10);cam.lookAt(0,1.6,0)},skip(){if(t0!==null)t0=Math.min(t0,G.t-2.6)},
+  update(t){if(t0===null)t0=t;const k=t-t0;const b=mb.userData.bell;b.rotation.z=k<1.4?Math.sin(k*20)*.5*(1-k/1.4):0;
+   if(k<.8){const p=k/.8;yz.position.set(0,1.9+Math.sin(p*Math.PI)*2.4-p*1.3,-2+p*2.6);yz.rotation.set(0,p*Math.PI*4,Math.sin(p*9)*.3);yz.scale.setScalar(1.1+p*.4)}else yz.visible=false;
+   if(k>=.8&&k<1.5){const p=(k-.8)/.7;ring.scale.setScalar(.5+p*3.2);ring.children[0].material.opacity=1-p}else ring.children[0].material.opacity=0;
+   const g=Math.min(1,Math.max(0,(k-.8)/.7));wmat.color.copy(w0).lerp(wc,g);wmat.emissive=wc.clone().multiplyScalar(g*.35);light.intensity=g*.45;beam.material.opacity=g*.16;beam.scale.set(1,.2+g*.8,1);
    if(bk==='M'){hue=(hue+.004)%1;beam.material.color.setHSL(hue,.9,.6);light.color.setHSL(hue,.9,.6)}
-   if(k>=1.3){const p=Math.min(1,(k-1.3)/1.1),e=1-Math.pow(1-p,3);capy.position.y=-3+3.35*e+(p>=1?Math.abs(Math.sin(t*2.4))*.08:0);capy.rotation.y=(1-e)*Math.PI*4-.55}
-   sp.forEach((o,i)=>{const a=t*1.2+i/sp.length*Math.PI*2,r=1.6+Math.sin(t*2+i)*.3;o.position.set(Math.cos(a)*r,1+((i*.37+t*.4)%1)*3,Math.sin(a)*r);o.visible=k>1.4});
+   if(k>=1.3){const p=Math.min(1,(k-1.3)/1.1),e=1-Math.pow(1-p,3);capy.position.y=-3+3.1*e+(p>=1?Math.abs(Math.sin(t*2.4))*.08:0);capy.rotation.y=(1-e)*Math.PI*4-.55}
+   sp.forEach((o,i)=>{const a=t*1.2+i/sp.length*Math.PI*2,r=1.6+Math.sin(t*2+i)*.3;o.position.set(Math.cos(a)*r,1+((i*.37+t*.4)%1)*3,.6+Math.sin(a)*r);o.visible=k>1.4});
    if(k>=2.5&&!fired){fired=true;done()}}};
  return V;
 }
@@ -1424,7 +1495,7 @@ function renderHome(){
   <a class="tile" href="#capys"><span class="ti">${capyArt(best||byId('classic'))}</span><span><b>Characters</b><small>${owned.length} of ${CAPYS.length} found</small></span></a>
   <a class="tile sum" href="#summon"><span class="tag">Featured</span><span class="ti"><span class="tk big"></span></span><span><b>Summon</b><small>River Dispatch: Watermelon Capy</small></span></a>
   <button class="tile" data-do="pick" ${owned.length?'':'disabled'}><span class="ti">${SHLD}</span><span><b>Loadout</b><small>${t.length}/3 couriers on the route</small></span></button>
-  <div class="tile dis" aria-disabled="true"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-5H5Z" fill="#c8453a" stroke="#2d2620" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 5v5M10 5v5M14 5v5M18 5v5" stroke="#fbf5e7" stroke-width="1.5"/><rect x="5" y="10" width="14" height="10" fill="#efe2c4" stroke="#2d2620" stroke-width="1.8"/><rect x="10" y="13" width="4" height="7" fill="#2e7d78" stroke="#2d2620" stroke-width="1.5"/></svg></span><span><b>Shop</b><small>Opens in the next update</small></span></div>
+  <a class="tile" href="#shop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-5H5Z" fill="#c8453a" stroke="#2d2620" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 5v5M10 5v5M14 5v5M18 5v5" stroke="#fbf5e7" stroke-width="1.5"/><rect x="5" y="10" width="14" height="10" fill="#efe2c4" stroke="#2d2620" stroke-width="1.8"/><rect x="10" y="13" width="4" height="7" fill="#2e7d78" stroke="#2d2620" stroke-width="1.5"/></svg></span><span><b>Shop</b><small>Tickets, Ferry Tickets, Reed Whistles, Field Kits</small></span></a>
  </div>`;
 }
 // ---------- rendering
@@ -1462,7 +1533,7 @@ function renderQuests(){
  $('#qDone').textContent=`${rows.filter(r=>r.done).length} / ${rows.length}`;
  $('#qs').innerHTML=rows.map(r=>`<div class="q ${r.done?'done':r.ready?'ready':''}"><h3>${r.t}</h3><button class="${r.ready?'go':''}" data-do="claim" data-a="${r.id}" ${r.ready?'':'disabled'}>${r.done?'Claimed':`<span class="yz"></span> ${fmt(r.rw)}`}</button><div><div class="bar2"><i style="width:${r.v/r.goal*100}%;background:${r.done||r.ready?'#58c96b':'var(--yuzu)'}"></i></div><small class="note">${fmt(r.v)} / ${fmt(r.goal)}</small></div></div>`).join('');
 }
-function render(){renderTop();renderSummon();renderCapys();renderQuests();renderAdv();renderHome()}
+function render(){renderTop();renderSummon();renderShop();renderCapys();renderQuests();renderAdv();renderHome()}
 
 // ---------- summoning
 function rollR(){let x=Math.random()*100;for(const k of ORD){if((x-=RAR[k].rate)<0)return k}return'C'}
@@ -1478,7 +1549,7 @@ function doPull(n){
  const res=rs.map(r=>{let p=CAPYS.filter(c=>c.r===r),c=p[Math.floor(Math.random()*p.length)];if(r==='M'&&Math.random()<.5)c=byId('melon');const isNew=!S.owned[c.id];S.owned[c.id]=(S.owned[c.id]||0)+1;return{c,isNew}});
  res.forEach(({c})=>{if(S.team.length<3&&!S.team.includes(c.id))S.team.push(c.id)});
  S.hist=[...res.map(x=>x.c.id).reverse(),...S.hist].slice(0,20);
- save();render();reveal(res);
+ save();render();if(G&&G.banner&&G.banner.ring)G.banner.ring();reveal(res);
 }
 let timers=[];const ov=$('#ov');
 function closeOv(){timers.forEach(clearTimeout);timers=[];ov.className='ov';ov.innerHTML='';ov.onclick=null;if(HAS3D)remount()}
@@ -1547,10 +1618,49 @@ function renderAdv(){
  <div class="prep"><div class="panel"><h2>Stage ${sel}${isBoss(sel)?': boss fight':''}</h2><p class="note">${S.stars[sel]?`Best: ${S.stars[sel]} star${S.stars[sel]>1?'s':''}. Replays pay ${fmt(reward(sel,true))} coins.`:`First clear pays ${fmt(reward(sel,false))} coins.`}</p><div class="mini-row">${fs.map(f=>`<div class="mini"><div class="art" style="--rc:#ff6b6b">${foeArt(f.t,f.e)}${elIcon(f.e)}</div>${f.n}</div>`).join('')}</div><div class="tip">${elIcon('water','')}beats${elIcon('sun','')}beats${elIcon('leaf','')}beats${elIcon('water','')}<span style="font-weight:700;color:var(--mute)">1.5× damage</span></div><p class="note">${famTip(fs)}</p></div>
  <div class="panel"><h2>Your team</h2><div class="mini-row">${[0,1,2].map(i=>{const c=t[i];return c?`<div class="mini"><div class="art" style="--rc:var(--${c.r})">${capyArt(c)}${elIcon(c.e)}${clsIcon(c.cl,'clb')}</div>${c.n}<br><span class="note" style="font-size:12px">Lv ${lvl(c)} · ${CLS[c.cl].n}</span></div>`:'<div class="mini empty"><div class="art">+</div>Empty</div>'}).join('')}</div><p class="note">A good team has a Tank to take hits, a Healer, and damage dealers.</p><div class="btns" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-do="pick">Edit team<small>${t.length}/3 chosen</small></button><button class="atk" data-do="start" ${t.length?'':'disabled'}>Start battle<small>Stage ${sel}</small></button></div></div></div>`;
 }
+const ITEMS={ferry:{n:'Ferry Ticket',d:'+50% coins from your next route win.',p:80,ic:`<svg viewBox="0 0 24 24"><path d="M2 7h20v3a2 2 0 0 0 0 4v3H2v-3a2 2 0 0 0 0-4Z" fill="#f3c9bf" stroke="#2d2620" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 7v10" stroke="#2d2620" stroke-width="1.4" stroke-dasharray="1.5 1.5"/><path d="M5 13l2-3h4l2 3Z" fill="#2e7d78" stroke="#2d2620" stroke-width="1.2"/></svg>`},
+ whistle:{n:'Reed Whistle',d:'Your team starts the next route with 50 energy.',p:120,ic:`<svg viewBox="0 0 24 24"><path d="M3 15l12-9 3 4-12 9Z" fill="#c9a36a" stroke="#2d2620" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="12.5" r="1.1" fill="#2d2620"/><circle cx="12" cy="10.3" r="1.1" fill="#2d2620"/><path d="M18 5q2-2 3 0M19 8q2 0 3 1" stroke="#2e7d78" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`},
+ kit:{n:'Field Kit',d:'Heals the team 30% between waves on the next route.',p:60,ic:`<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="#2e7d78" stroke="#2d2620" stroke-width="1.8"/><path d="M9 7V5h6v2" fill="none" stroke="#2d2620" stroke-width="1.8"/><path d="M12 10v7M8.5 13.5h7" stroke="#fbf5e7" stroke-width="2.2"/></svg>`}};
+const STOCK=[['tix1','Envelope Ticket','One summon at the dispatch mailbox.',100],['tix10','Bundle of 10 Tickets','Ten summons for the price of nine.',900],['ferry'],['whistle'],['kit']];
+const inv=()=>{S.inv=S.inv||{};return S.inv};
+function shopView(){
+ const s=sceneBase(),cam=new THREE.PerspectiveCamera(32,1.4,.1,200),grp=new THREE.Group();s.add(grp);s.add(new THREE.HemisphereLight(0xfff4dc,0x6b8a7a,.05));
+ P(grp,G.BOX,'#3f908a',[0,-.5,0],[120,.2,80],0,nol);dock(grp,-7,7,-5,3,-.1);
+ [[-3.4,-2.4],[3.4,-2.4],[-3.4,.6],[3.4,.6]].forEach(([x,z])=>P(grp,G.CYL,TW.post,[x,2.2,z],[.16,4.4,.16],0,{w:.03}));
+ for(let i=0;i<9;i++)P(grp,G.BOX,i%2?'#fbf5e7':'#c8453a',[-3.2+i*.8,4.3,-.9],[.8,.1,3.6],[-.18,0,0],{w:.03});
+ for(let i=0;i<9;i++)P(grp,G.CONE,i%2?'#fbf5e7':'#c8453a',[-3.2+i*.8,3.88,.86],[.4,.4,.06],[Math.PI,0,0],{w:.03});
+ const keeper=buildCapy({id:'keeper',b:'#b98353',eyes:'arc',cl:'heal'});keeper.position.set(0,.55,-1.3);keeper.rotation.y=-Math.PI/2+.35;P(grp,G.BOX,'#8a5e38',[0,.27,-1.3],[1.6,.5,1.2],0,{w:.04});grp.add(keeper);
+ const d=keeper.userData,m=d.m;P(m,G.SPH,'#4a6fa5',[0,1.0,0],[.8,.62,.74],0,{w:.04});P(m,G.BOX,'#4a6fa5',[.62,1.5,0],[.14,.6,.6],[0,0,-.22],{w:.03});[.24,-.24].forEach(z=>{P(m,G.BOX,'#4a6fa5',[.35,1.95,z],[.6,.09,.09],[0,0,-.7],{w:.02});P(m,G.SPH,'#d9a441',[.7,1.76,z],.05,0,{w:.015})});
+ [.45,-.45].forEach(z=>P(d.hd,G.TOR,'#2d2620',[.5,.52,z*.88],[.15,.15,.15],[0,Math.PI/2,0],{ol:false}));P(d.hd,G.BOX,'#2d2620',[.62,.5,0],[.03,.03,.5],0,nol);
+ P(d.hd,G.SPH,'#f4f1ea',[.7,.2,0],[.12,.08,.32],0,{w:.02});
+ P(grp,G.BOX,'#9a6d42',[0,.75,0],[5.6,1.5,1.1],0,{w:.05});P(grp,G.BOX,'#b08452',[0,1.55,0],[5.9,.14,1.3],0,{w:.04});
+ [[-2.2,'#c96f3f'],[-1.6,'#3f9b94'],[1.7,'#d9a441']].forEach(([x,c])=>P(grp,G.CYL,c,[x,1.85,.1],[.22,.46,.22],0,{w:.03}));
+ const e1=env3(grp,.7);e1.position.set(-.6,1.66,.2);e1.rotation.x=-Math.PI/2;const e2=env3(grp,.7);e2.position.set(-.5,1.72,.15);e2.rotation.set(-Math.PI/2,0,.4);
+ P(grp,G.BOX,'#2e7d78',[.8,1.8,.1],[.6,.4,.4],0,{w:.03});P(grp,G.CYL,'#c9a36a',[2.4,1.7,.2],[.06,.7,.06],[0,0,1.2],{w:.02});
+ const sign=textPlane('REEDSIDE SUPPLY',3.4,.5,'#2e7d78','#fbf5e7');sign.position.set(0,4.95,.92);grp.add(sign);
+ crates(grp,-5,-1.5);lamp(grp,5,1.6,2.6,false);
+ [[-10,-14,4,3,2.6,1,1.6],[9,-15,3.6,3,2.4,2,1.8]].forEach(([x,z,w,dd,h,ci,b],i)=>house(grp,x,z,w,dd,h,TW.wall[ci],i?TW.roofT:TW.roofR,b));
+ P(grp,G.BOX,'#9ab877',[0,-.2,-26],[120,1,16],0,{w:.1});
+ let nod=-9;
+ return{s,cam,resize(a){if(a>1.3){cam.position.set(1.5,2.8,12.5);cam.lookAt(0,2.6,0)}else{cam.position.set(0,3,15);cam.lookAt(0,2.8,0)}},
+  nod(){nod=G.t},
+  update(t){const k=t-nod;d.hd.rotation.z=k<.8?Math.sin(k*16)*.12:Math.sin(t*1.1)*.04;d.arms[0].rotation.z=.25+(k<1?Math.sin(k*Math.PI)*2.2:0);keeper.position.y=.55+Math.abs(Math.sin(t*1.8))*.02}};
+}
+function renderShop(){
+ const el=$('#shopList');if(!el)return;const I=inv();
+ el.innerHTML=STOCK.map(([id,n,d,p])=>{const it=ITEMS[id],name=it?it.n:n,desc=it?it.d:d,price=it?it.p:p,ic=it?it.ic:`<span class="tk big"></span>`,own=it?`You have ${I[id]||0}`:`You have ${fmt(S.tix||0)} tickets`;
+  return`<div class="sitem"><span class="si">${ic}</span><div><b>${name}</b><small>${desc}</small><small class="own">${own}</small></div><button class="go" data-do="buy" data-a="${id}" ${S.yuzu<price?'disabled':''}>Buy <span class="yz"></span> ${fmt(price)}</button></div>`}).join('');
+}
+function buy(id){const it=ITEMS[id],row=STOCK.find(x=>x[0]===id),price=it?it.p:row[3];if(S.yuzu<price)return;S.yuzu-=price;
+ if(id==='tix1')S.tix=(S.tix||0)+1;else if(id==='tix10')S.tix=(S.tix||0)+10;else inv()[id]=(inv()[id]||0)+1;
+ save();sfx('coin');if(G&&G.shop&&G.shop.nod)G.shop.nod();render();$('#shopMsg').textContent=`Thanks! ${it?it.n:row[1]} bought.`}
 function picker(){
- const owned=CAPYS.filter(c=>S.owned[c.id]).sort((a,b)=>power(b)-power(a));
- ov.className='ov on';ov.style.setProperty('--rc','var(--R)');
- ov.innerHTML=`<div class="dlg" style="width:min(720px,100%)"><button class="x" data-do="close" aria-label="Close">✕</button><h2>Choose your team</h2><p>Pick up to 3. Mix classes and elements so every foe has a weakness.</p><div class="pk">${owned.map(c=>{const on=S.team.includes(c.id);return`<button data-do="team" data-a="${c.id}" class="${on?'in':''}" aria-pressed="${on}">${capyArt(c)}${elIcon(c.e)}${clsIcon(c.cl,'clb')}${c.n}<br><small>${CLS[c.cl].n} · Lv ${lvl(c)} · ${fmt(power(c))}</small></button>`}).join('')}</div><button class="go" data-do="close" style="width:100%">Done (${S.team.length}/3)</button></div>`;
+ const owned=CAPYS.filter(c=>S.owned[c.id]).sort((a,b)=>power(b)-power(a)),t=team(),I=inv();S.pack=S.pack||{};
+ ov.className='ov on';ov.style.setProperty('--rc','var(--teal)');
+ ov.innerHTML=`<div class="dlg lo" style="width:min(820px,100%)"><button class="x" data-do="close" aria-label="Close">✕</button><h2>Loadout</h2><p>Pick up to 3 couriers and the supplies to bring on your next route.</p>
+ <div class="slots">${[0,1,2].map(i=>{const c=t[i];return c?`<button class="slot" data-do="team" data-a="${c.id}" title="Tap to remove"><img src="${SPL(c)}" alt=""><b>${c.n}</b><small>${CLS[c.cl].n} · Lv ${lvl(c)}</small></button>`:`<div class="slot empty"><span>+</span><small>Empty slot</small></div>`}).join('')}</div>
+ <h3 class="lh">Supplies</h3><div class="sups">${Object.keys(ITEMS).map(k=>{const n=I[k]||0,on=n>0&&S.pack[k]!==false;return`<button class="sup ${on?'on':''}" data-do="packt" data-a="${k}" ${n?'':'disabled'} aria-pressed="${on}"><span class="si">${ITEMS[k].ic}</span><span><b>${ITEMS[k].n} ×${n}</b><small>${n?on?'Packed for the next route':'Left at the post office':'Buy one in the Shop'}</small></span></button>`}).join('')}</div>
+ <h3 class="lh">Couriers</h3><div class="pk">${owned.map(c=>{const on=S.team.includes(c.id);return`<button data-do="team" data-a="${c.id}" class="${on?'in':''}" aria-pressed="${on}">${capyArt(c)}${elIcon(c.e)}${clsIcon(c.cl,'clb')}${c.n}<br><small>${CLS[c.cl].n} · Lv ${lvl(c)} · ${fmt(power(c))}</small></button>`}).join('')}</div><button class="go" data-do="close" style="width:100%">Done (${S.team.length}/3)</button></div>`;
  ov.onclick=e=>{if(e.target===ov)closeOv()};
 }
 const reward=(n,replay)=>Math.round((100+40*n)*(isBoss(n)?2:1)*(replay?.4:1));
@@ -1578,7 +1688,7 @@ const labsHTML=()=>[...B.team,...B.foes].map(u=>`<div class="lab ${u.k[0]==='f'?
 function draw2D(){$('#btStage').innerHTML=`<div class="arena2d" id="bt2d" style="${themeVars(B.stage)}">${deco(B.stage)}<div class="side">${B.team.map(u=>`<div class="unit" data-k="${u.k}"><div class="lab" data-k="${u.k}"></div>${capySVG(u.c)}</div>`).join('')}</div><div class="side">${B.foes.map(f=>`<div class="unit foe" data-k="${f.k}" data-do="target" data-a="${f.k.slice(1)}"><div class="lab foe" data-k="${f.k}"></div>${foeSVG(f.t,f.e)}</div>`).join('')}</div></div>`}
 async function nextWave(id){
  const keep=B.i;B.wave++;B.foes=B.waves[B.wave].map((f,i)=>Object.assign(f,{k:'f'+i}));B.tgt=0;B.busy=true;B.i=-1;
- B.team.forEach(m=>{if(m.hp>0){m.hp=Math.min(m.max,m.hp+Math.round(m.max*.1))}});
+ const hk=B.pack&&B.pack.includes('kit')?.4:.1;B.team.forEach(m=>{if(m.hp>0){m.hp=Math.min(m.max,m.hp+Math.round(m.max*hk))}});
  B.log=`Wave ${B.wave+1} of ${B.waves.length}${B.wave===B.waves.length-1&&isBoss(B.stage)?': the boss arrives!':'. More crabs scuttle onto the dock!'}`;
  if(HAS3D){$('#btLab').innerHTML=labsHTML();V.shot('over');bigText(`Wave ${B.wave+1}`);sfx(B.wave===B.waves.length-1&&isBoss(B.stage)?'bell':'fight');renderBattle();await V.setFoes(B.foes)}
  else{draw2D();bigText(`Wave ${B.wave+1}`);renderBattle();await W(600)}
@@ -1604,8 +1714,10 @@ async function startBattle(){
  const t=team();if(!t.length)return;closeOv();sfx('click');
  B={stage:S.sel,id:Math.random(),team:t.map((c,i)=>{const s=stat(c);return{k:'c'+i,c,e:c.e,cl:c.cl,max:s.hp,hp:s.hp,atk:s.atk,en:20,cd:0,guard:0,stun:0,taunt:0}}),waves:wavesFor(S.sel),wave:0,i:0,tgt:0,shield:0,busy:true,round:1,auto:!!S.auto,speed:S.speed||1,log:''};
  B.foes=B.waves[0].map((f,i)=>Object.assign(f,{k:'f'+i}));
+ B.pack=[];S.pack=S.pack||{};for(const k in ITEMS)if((inv()[k]||0)>0&&S.pack[k]!==false){inv()[k]--;B.pack.push(k)}if(B.pack.length)save();
+ if(B.pack.includes('whistle'))B.team.forEach(m=>m.en=Math.max(m.en,50));
  openBattle();const id=B.id;
- B.i=nextCapy(0);B.log=`Stage ${B.stage}: ${ch(B.stage).n}. Get ready!`;renderBattle();
+ B.i=nextCapy(0);B.log=`Stage ${B.stage}: ${ch(B.stage).n}.${B.pack.length?' Packed: '+B.pack.map(k=>ITEMS[k].n).join(', ')+'.':' Get ready!'}`;renderBattle();
  V.intro();bigText(ch(B.stage).n);await W(1100);if(!B||B.id!==id)return;
  bigText('Fight!');sfx('fight');await W(650);if(!B||B.id!==id)return;
  B.busy=false;B.log=`Round 1. ${B.team[B.i].c.n} is up. Tap a foe to target it.`;V.shot('over');renderBattle();maybeAuto();
@@ -1790,13 +1902,13 @@ async function foeTurn(id){
 }
 async function end(win){
  B.over=true;B.win=win;B.busy=false;const id=B.id;
- if(win){const lost=B.team.filter(m=>m.hp<=0).length;B.stars=lost===0?3:lost===1?2:1;B.firstClear=B.stage>S.best;B.reward=reward(B.stage,!B.firstClear);
+ if(win){const lost=B.team.filter(m=>m.hp<=0).length;B.stars=lost===0?3:lost===1?2:1;B.firstClear=B.stage>S.best;B.reward=Math.round(reward(B.stage,!B.firstClear)*(B.pack&&B.pack.includes('ferry')?1.5:1));
   S.yuzu+=B.reward;S.stars[B.stage]=Math.max(S.stars[B.stage]||0,B.stars);S.best=Math.max(S.best,B.stage);S.sel=Math.min(B.stage+1,S.best+1);save();
   sfx('win');B.team.forEach(m=>{if(m.hp>0){V.pose(m.k,'cheer');V.face(m.k,null)}});V.shot('team');bigText('Victory!');B.log='Victory!';if(isBoss(B.stage)||B.stars===3)confetti('L')}
  else{sfx('lose');B.foes.forEach(f=>{if(f.hp>0)V.pose(f.k,'cheer')});V.shot('over');bigText('Defeat');B.log='Your team was knocked out.'}
  render();renderBattle();await W(1500);if(!B||B.id!==id)return;
  const fam='The hermit crabs',r=$('#btRes');r.className='btRes on';
- r.innerHTML=B.win?`<div class="dlg result" style="--rc:var(--L)"><h2>Victory!</h2><div class="big">${[1,2,3].map(k=>starSVG(k<=B.stars,'')).join('')}</div><p class="note">Stage ${B.stage} cleared${B.stars===3?' without losing anyone':''}. <b><span class="yz"></span> +${fmt(B.reward)} coins</b>${B.firstClear?' (first clear bonus)':''}</p><div class="btns"><button class="atk" data-do="next">Next stage<small>Stage ${S.sel}</small></button><button data-do="retry" data-a="${B.stage}">Play again<small>Try for 3 stars</small></button><button data-do="map">Back to map<small>Change team or stage</small></button></div></div>`
+ r.innerHTML=B.win?`<div class="dlg result" style="--rc:var(--L)"><h2>Victory!</h2><div class="big">${[1,2,3].map(k=>starSVG(k<=B.stars,'')).join('')}</div><p class="note">Stage ${B.stage} cleared${B.stars===3?' without losing anyone':''}. <b><span class="yz"></span> +${fmt(B.reward)} coins</b>${B.firstClear?' (first clear bonus)':''}${B.pack&&B.pack.includes('ferry')?' (Ferry Ticket +50%)':''}</p><div class="btns"><button class="atk" data-do="next">Next stage<small>Stage ${S.sel}</small></button><button data-do="retry" data-a="${B.stage}">Play again<small>Try for 3 stars</small></button><button data-do="map">Back to map<small>Change team or stage</small></button></div></div>`
  :`<div class="dlg result" style="--rc:#ff6b6b"><h2>${fam} won this time</h2><p class="note">Try a Tank and a Healer, match elements against the foes, level up in the Capys tab, or summon more copies to raise bond.</p><div class="btns"><button class="atk" data-do="retry" data-a="${B.stage}">Try again<small>Stage ${B.stage}</small></button><button data-do="map">Back to map<small>Change your team</small></button></div></div>`;
 }
 
@@ -1807,8 +1919,11 @@ const ACT={
  filt:a=>{filt=a;renderCapys()},efilt:a=>{efilt=efilt===a?'all':a;renderCapys()},cfilt:a=>{cfilt=cfilt===a?'all':a;renderCapys()},
  detail:a=>{sfx('click');detail(byId(a))},
  lvup:a=>{const c=byId(a),cost=lvCost(c);if(S.yuzu<cost||lvl(c)>=cap(c))return;S.yuzu-=cost;S.lv[c.id]=lvl(c)+1;save();sfx('heal');render();detail(c)},
- team:a=>{const i=S.team.indexOf(a);if(i>=0)S.team.splice(i,1);else{if(S.team.length>=3)S.team.shift();S.team.push(a)}save();sfx('click');render();if(ov.querySelector('.pk'))picker();else detail(byId(a))},
+ team:a=>{const i=S.team.indexOf(a);if(i>=0)S.team.splice(i,1);else{if(S.team.length>=3)S.team.shift();S.team.push(a)}save();sfx('click');render();if(ov.querySelector('.lo'))picker();else detail(byId(a))},
  pick:()=>picker(),
+ buy:a=>buy(a),
+ packt:a=>{S.pack=S.pack||{};S.pack[a]=S.pack[a]===false;save();sfx('click');picker()},
+ rates:()=>{$('#ratesP').scrollIntoView({behavior:'smooth',block:'center'})},
  stage:a=>{S.sel=+a;save();sfx('click');renderAdv()},
  chap:a=>{const c=Math.max(1,chapOf(S.sel)+ +a);S.sel=Math.min((c-1)*10+1,S.best+1);save();renderAdv()},
  start:()=>startBattle(),play:()=>{if(!team().length){location.hash='#summon';return}S.sel=S.best+1;save();startBattle()},retry:a=>{S.sel=+a;startBattle()},next:()=>startBattle(),map:()=>closeBattle(),flee:()=>{pauseMenu(false);closeBattle()},
@@ -1827,8 +1942,8 @@ document.addEventListener('keydown',e=>{
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.lab[data-do],.unit[data-do]')){e.preventDefault();e.target.click()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='sortSel'){sortBy=e.target.value;renderCapys()}});
-const VIEWS=['home','summon','capys','adventure','quests'];
-function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';window.scrollTo(0,0);VIEWS.forEach(k=>{$('#v-'+k).classList.toggle('on',k===v);$('#t-'+k).classList.toggle('on',k===v)});if(HAS3D)remount()}
+const VIEWS=['home','summon','capys','adventure','quests','shop'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';window.scrollTo(0,0);VIEWS.forEach(k=>{$('#v-'+k).classList.toggle('on',k===v);const t=$('#t-'+k);if(t)t.classList.toggle('on',k===v)});if(HAS3D)remount()}
 if(HAS3D){try{init3D();makePortraits();document.body.classList.add('has3d')}catch(e){console.error(e);HAS3D=false}}
 V=view2D();
 addEventListener('hashchange',route);render();route();
