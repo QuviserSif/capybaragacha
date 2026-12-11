@@ -1,17 +1,17 @@
-# capybaragacha
-A cozy capybara-themed gacha RPG.
+# capybaragacha: Bellwater Post
+A cozy capybara courier gacha RPG. Capybaras run the post office in Bellwater, a riverside stilt village, and defend the river routes from hermit crabs.
 
 ## How to play
-Open `index.html` in any web browser (double-click it). No install needed. Progress saves in your browser.
+Open `index.html` in any web browser (double-click it). No install needed. Progress saves in your browser. Keep the `splash` folder next to `index.html`: it holds the character splash arts.
 
 The game is in toon-shaded 3D using [three.js](https://threejs.org/) (loaded from a CDN, so you need an internet connection). If 3D can't load, it falls back to the flat 2D art.
 
-- **Home:** your team hangs out in a 3D hot-spring village. Tap a capy to see it. A big Play button starts your next stage, and tiles lead to Summon, Capys, Quests and the hot spring. A dock at the bottom switches screens.
-- **Summon:** spend yuzu on ×1 (100) or ×10 (1,000) summons. A yuzu drops into the hot spring and the cards flip over.
-- **Capys:** see your collection, filter by rarity, element or class, and tap a capy to see its moves, level it up or add it to your team.
-- **Adventure:** pick a stage on the map and lead a team of 3 into a full-screen battle against pelicans and jaguars. Earn up to 3 stars per stage. Every 5th stage is a boss. Auto-battle and ×2 speed are available.
-- **Quests:** goals that pay out yuzu when you finish them.
-- **Hot spring:** the button at the top fills with free yuzu over time. Tap it to collect.
+- **Home:** your team waits on the Bellwater dock in front of the post office, with the sluice gate and water wheel up the river. The **Continue route** ticket shows your next stage and its crabs; **Set off** starts it. Tiles lead to Characters, Summon, Loadout (pick your team) and the Shop (coming next).
+- **Summon:** each summon uses one **envelope ticket**. If you run out, missing tickets are bought for 100 coins each.
+- **Characters:** your couriers with their splash art. Filter by rarity, element or class, and tap one to see its profile, moves, level it up or add it to your team.
+- **Routes:** pick a stage on the map. Battles happen on a wooden dock and come in **waves** (1 wave early on, 2 waves later, 3 waves on boss stages). Earn up to 3 stars per stage. Auto-battle, ×2 speed and a pause menu are available.
+- **Quests:** goals that pay coins.
+- **Mail bag:** fills with coins over time. Tap it to collect.
 
 ## Rarities and rates
 | Rarity | Rate | Capybaras |
@@ -36,14 +36,20 @@ Every capy stands on two legs, holds its own item (the Viking has a big sword, t
 | Magic | 1.2× attack | Blast every foe for 1.1× | Meteors on every foe for 2.3× |
 | Healer | Support | Heal the team 25% | Heal 50%, revive knocked-out capys and clear stuns |
 
-Each turn a capy picks one of four moves: **Basic** (+30 energy), **Skill** (recharges in 2 rounds), **Ultimate** (needs a full energy bar) or **Guard** (take less damage, +25 energy). Capys also gain energy when they get hit. Keys 1 to 4 work too.
+Each turn a capy picks one of four moves: **Basic** (+30 energy), **Skill** (recharges in 2 rounds), **Ultimate** (needs a full energy bar) or **Brace** (take less damage, +25 energy). Capys also gain energy when they get hit. Keys 1 to 4 work too.
 
-## Foes
-- **Sunny Beach:** pelicans. They take extra damage from magic. The Admiral Pelican boss uses Wing Gust on the whole team.
-- **Jungle River:** jaguars. They shrug off physical hits. Jaguars pounce on the weakest capy, Shadow Jaguars resist magic and cast area bolts, and the Jaguar King roars to hit and stun everyone.
-- **Stormy Cove:** a mix of both.
+## Foes: hermit crabs
+Every crab lives in something it found in the river.
+- **Pebble Crab** (snail shell) and **Pot Crab** (clay pot): clay shells crack under magic.
+- **Bucket Crab** (teal bucket): a tin shell that shrugs off physical hits and clamps onto a capy to stun it.
+- **Snapper Crab** (spiral shell): lunges with a giant claw at the weakest capy.
+- **Kettle Crab** (copper kettle): spouts boiling water for big damage.
+- **Lantern Crab** (glass lantern): resists magic and flares its light at the whole team.
+- Bosses: the **Old Potter Crab** slams its huge pot on the dock, and the **Bellshell Baron** rings a Bell Toll that hits and stuns everyone.
+
+Routes: Reedbank Route (stages 1 to 10), Sluice Gate (11 to 20) and Lantern Weir at dusk (21 to 30), then they repeat harder.
 
 ## Elements
 Water beats Sun, Sun beats Leaf, Leaf beats Water. Hitting a weakness does 1.5× damage.
 
-All art is built in code: 3D models from simple shapes, with 2D SVG art as a fallback.
+The 3D world and models are built in code from simple shapes. The 32 character splash arts in `splash/` were made with Higgsfield (Seedream).
