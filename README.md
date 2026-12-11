@@ -4,6 +4,8 @@ A cozy capybara-themed gacha RPG.
 ## How to play
 Open `index.html` in any web browser (double-click it). No install needed. Progress saves in your browser.
 
+The game is in toon-shaded 3D using [three.js](https://threejs.org/) (loaded from a CDN, so you need an internet connection). If 3D can't load, it falls back to the flat 2D art.
+
 - **Summon:** spend yuzu on ×1 (100) or ×10 (1,000) summons. A yuzu drops into the hot spring and the cards flip over.
 - **Capys:** see your collection, filter by rarity or element, and tap a capy to level it up or add it to your team.
 - **Adventure:** pick a stage on the map and lead a team of 3 in turn-based battles against pelicans. Each capy can Attack, use its Skill (recharges in 3 rounds), or Guard. Earn up to 3 stars per stage. Every 5th stage is a boss. Auto-battle is available.
@@ -26,4 +28,4 @@ Open `index.html` in any web browser (double-click it). No install needed. Progr
 ## Elements
 Water beats Sun, Sun beats Leaf, Leaf beats Water. Hitting a weakness does 1.5× damage.
 
-All art is drawn in code (SVG).
+All art is built in code: 3D models from simple shapes, with 2D SVG art as a fallback.
