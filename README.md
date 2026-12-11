@@ -6,6 +6,7 @@ Open `index.html` in any web browser (double-click it). No install needed. Progr
 
 The game is in toon-shaded 3D using [three.js](https://threejs.org/) (loaded from a CDN, so you need an internet connection). If 3D can't load, it falls back to the flat 2D art.
 
+- **Home:** your team hangs out in a 3D hot-spring village. Tap a capy to see it. A big Play button starts your next stage, and tiles lead to Summon, Capys, Quests and the hot spring. A dock at the bottom switches screens.
 - **Summon:** spend yuzu on ×1 (100) or ×10 (1,000) summons. A yuzu drops into the hot spring and the cards flip over.
 - **Capys:** see your collection, filter by rarity, element or class, and tap a capy to see its moves, level it up or add it to your team.
 - **Adventure:** pick a stage on the map and lead a team of 3 into a full-screen battle against pelicans and jaguars. Earn up to 3 stars per stage. Every 5th stage is a boss. Auto-battle and ×2 speed are available.
